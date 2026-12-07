@@ -1,0 +1,5 @@
+scrcpy 4.1 <https://github.com/Genymobile/scrcpy>
+INFO: ADB device found:
+INFO:     --> (tcpip)  10.253.94.2:5555                device  SM_G965F
+[server] INFO: Device: [samsung] samsung SM-G965F (Android 10)
+INFO: Renderer: direct3d11

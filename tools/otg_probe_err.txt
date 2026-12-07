@@ -1,0 +1,2 @@
+No video playback, no recording, no V4L2 sink: video disabled
+ERROR: In OTG mode, --keyboard only supports aoa or disabled.

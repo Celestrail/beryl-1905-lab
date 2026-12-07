@@ -1,0 +1,11 @@
+__pycache__
+*.log
+*.pcap
+*.png
+*.exe
+*.dll
+*.msi
+*.zip
+*.7z
+*.so
+*.bin

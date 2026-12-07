@@ -1,0 +1,4 @@
+DeX volume forwarder running.
+Windows Volume Up/Down are captured and forwarded to Android DeX display 2.
+Using Windows hotkey registration.
+Close this session/window to restore normal Windows volume keys.

@@ -1,0 +1,26 @@
+import os, sys, re
+sys.path.insert(0, os.getcwd())
+from beryl_ssh import BerylSSH
+b = BerylSSH()
+D = "/usr/local/lib/lua/5.4/gl/mesh"
+rc,out,_ = b.run("grep -rn -i 'serial' %s | head -30" % D, timeout=25)
+print("==== serial refs across gl/mesh ====")
+print(out.strip() or "(none)")
+rc,out,_ = b.run("grep -rn -iE 'alcl|bsgs' %s | head -20" % D, timeout=25)
+print("\n==== alcl/bsgs refs ====")
+print(out.strip() or "(none)")
+rc,out,_ = b.run("grep -rn '0b0197\\|0x0b0197\\|0b001a\\|OUI' %s | head -20" % D, timeout=25)
+print("\n==== OUI refs ====")
+print(out.strip() or "(none)")
+rc,out,_ = b.run("grep -rn -i 'get_serial\\|device_serial\\|serialNo\\|serial_num' %s | head -20" % D, timeout=25)
+print("\n==== serial getter calls ====")
+print(out.strip() or "(none)")
+# vendor_controller.lua likely builds the controller-side vendor frames
+rc,out,_ = b.run("grep -n -iE 'serial|vendor_specific|0x0004|build|tlv' %s/vendor_controller.lua | head -30" % D, timeout=20)
+print("\n==== vendor_controller.lua build refs ====")
+print(out.strip() or "(none)")
+rc,out,_ = b.run("head -40 %s/vendor_controller.lua" % D, timeout=15)
+print("\n==== vendor_controller.lua head ====")
+print(out.strip())
+b.close()
+print("\nDONE")

@@ -1,0 +1,5751 @@
+BERYL FIRMWARE-BUILD PACKAGE INPUTS  (2026-12-06 23:50:39)
+================================================================
+base image: OpenWrt 21.02-SNAPSHOT r15812+934, mediatek/mt7981, aarch64_cortex-a53, kernel 5.4.211
+opkg uses per-package info dirs (/usr/lib/opkg/info/*.control), NO /var/opkg/status
+total package records: 613
+
+
+===== /etc/opkg.conf =====
+dest root /
+dest ram /tmp
+lists_dir ext /var/opkg-lists
+option overlay_root /overlay
+option check_signature
+
+
+===== USER-INSTALLED PACKAGES (layered on base image -> reinstall on custom fw) =====
+8021xd
+adguardhome-conntrack
+amneziawg-tools
+amx-cli
+amxrt
+ated_ext
+attr
+avahi-dbus-daemon
+aw-s2s
+base-files
+bash
+bind-dig
+bind-libs
+blkid
+block-mount
+busybox
+ca-bundle
+ca-certificates
+cgi-io
+chat
+chrony-nts
+comgt
+comgt-ncm
+conntrack
+coreutils
+coreutils-timeout
+curl
+dbus
+dhcpdiscover
+dnscrypt-proxy2
+dnsmasq-full
+dnsproxy
+dosfstools
+dropbear
+e2fsprogs
+ebtables
+ethtool
+fcgi
+firewall
+flock
+fping
+fstools
+fuse-utils
+fwdd
+fwtool
+getrandom
+gl-line-graph
+gl-oui-rpc
+gl-sdk4-acl
+gl-sdk4-adguardhome
+gl-sdk4-arp-scan
+gl-sdk4-atp
+gl-sdk4-base-files
+gl-sdk4-cable
+gl-sdk4-carrier-monitor
+gl-sdk4-cellular
+gl-sdk4-clients
+gl-sdk4-cloud
+gl-sdk4-ddns
+gl-sdk4-dns
+gl-sdk4-dpi
+gl-sdk4-edgerouter
+gl-sdk4-firewall
+gl-sdk4-fullconenat
+gl-sdk4-guest
+gl-sdk4-igmp
+gl-sdk4-iot-wifi
+gl-sdk4-ipv6
+gl-sdk4-led
+gl-sdk4-local-access
+gl-sdk4-log
+gl-sdk4-logread
+gl-sdk4-lua-utils
+gl-sdk4-luci
+gl-sdk4-mpifd
+gl-sdk4-mtk-wifi-v2
+gl-sdk4-nas-exfat
+gl-sdk4-nas-utils
+gl-sdk4-nas-web
+gl-sdk4-netmode
+gl-sdk4-network
+gl-sdk4-network-diag
+gl-sdk4-network-quality
+gl-sdk4-ovpn-client
+gl-sdk4-ovpn-server
+gl-sdk4-p2p-daemon
+gl-sdk4-plugins
+gl-sdk4-portal
+gl-sdk4-qos
+gl-sdk4-repeater-v2
+gl-sdk4-rtty
+gl-sdk4-s2s
+gl-sdk4-security-scan
+gl-sdk4-sip_alg
+gl-sdk4-speedtest
+gl-sdk4-sqm
+gl-sdk4-switch-button
+gl-sdk4-system
+gl-sdk4-system-check
+gl-sdk4-tailscale
+gl-sdk4-tethering
+gl-sdk4-timer
+gl-sdk4-tor
+gl-sdk4-uci
+gl-sdk4-ui-account
+gl-sdk4-ui-acl-view
+gl-sdk4-ui-adguardhome
+gl-sdk4-ui-admin-password
+gl-sdk4-ui-advanced
+gl-sdk4-ui-bridge
+gl-sdk4-ui-btnsettings
+gl-sdk4-ui-cellular-detail
+gl-sdk4-ui-clients
+gl-sdk4-ui-cloud
+gl-sdk4-ui-contentprotection
+gl-sdk4-ui-core
+gl-sdk4-ui-dnsview
+gl-sdk4-ui-dynamicdns
+gl-sdk4-ui-edgerouter
+gl-sdk4-ui-ethernet-port
+gl-sdk4-ui-firewallview
+gl-sdk4-ui-flowstatistics
+gl-sdk4-ui-goodpas
+gl-sdk4-ui-home
+gl-sdk4-ui-igmp
+gl-sdk4-ui-internet
+gl-sdk4-ui-ipv6
+gl-sdk4-ui-login
+gl-sdk4-ui-logview
+gl-sdk4-ui-management-control
+gl-sdk4-ui-mesh
+gl-sdk4-ui-multiwan
+gl-sdk4-ui-nasview
+gl-sdk4-ui-netadvanced
+gl-sdk4-ui-netnat
+gl-sdk4-ui-network-quality
+gl-sdk4-ui-overview
+gl-sdk4-ui-ovpnserver
+gl-sdk4-ui-parental-control
+gl-sdk4-ui-plugins
+gl-sdk4-ui-process
+gl-sdk4-ui-qos
+gl-sdk4-ui-reset
+gl-sdk4-ui-secure-scan
+gl-sdk4-ui-sms
+gl-sdk4-ui-sqm
+gl-sdk4-ui-tailscaleview
+gl-sdk4-ui-timedtask
+gl-sdk4-ui-timezone
+gl-sdk4-ui-torview
+gl-sdk4-ui-upgrade
+gl-sdk4-ui-upnp
+gl-sdk4-ui-vlan
+gl-sdk4-ui-vpn-client
+gl-sdk4-ui-vpndashboard
+gl-sdk4-ui-welcome
+gl-sdk4-ui-wgserver
+gl-sdk4-ui-wireless
+gl-sdk4-ui-zerotierview
+gl-sdk4-upgrade
+gl-sdk4-upnp
+gl-sdk4-utils
+gl-sdk4-vlan-subnet
+gl-sdk4-vpn-client
+gl-sdk4-vpn-policy
+gl-sdk4-vpn-utils
+gl-sdk4-webdav
+gl-sdk4-wg-client
+gl-sdk4-wg-server
+gl-sdk4-wifi
+gl-sdk4-zerotier
+gl-sdk5-mesh
+gl-wireless-calibration
+gl-wld
+halow-wifi-script
+hostapd-common
+hostapd_s1g
+ip-bridge
+ip-full
+ip6tables
+iperf3
+ipset
+iptables
+iptables-mod-conntrack-extra
+iptables-mod-extra
+iptables-mod-fullconenat
+iptables-mod-ipopt
+iptables-mod-nfqueue
+iptables-mod-tproxy
+iw
+iwinfo
+jansson4
+jq
+jshn
+jsonfilter
+kernel
+kmod-amneziawg
+kmod-arptables
+kmod-asn1-decoder
+kmod-br-netfilter
+kmod-cfg80211-intree
+kmod-conninfra
+kmod-crypto-acompress
+kmod-crypto-aead
+kmod-crypto-arc4
+kmod-crypto-ccm
+kmod-crypto-chacha20poly1305
+kmod-crypto-cmac
+kmod-crypto-crc32c
+kmod-crypto-ctr
+kmod-crypto-des
+kmod-crypto-ecb
+kmod-crypto-gcm
+kmod-crypto-gf128
+kmod-crypto-ghash
+kmod-crypto-hash
+kmod-crypto-hmac
+kmod-crypto-kpp
+kmod-crypto-lib-chacha20
+kmod-crypto-lib-chacha20poly1305
+kmod-crypto-lib-curve25519
+kmod-crypto-lib-poly1305
+kmod-crypto-manager
+kmod-crypto-md4
+kmod-crypto-md5
+kmod-crypto-null
+kmod-crypto-pcompress
+kmod-crypto-rng
+kmod-crypto-seqiv
+kmod-crypto-sha256
+kmod-crypto-sha512
+kmod-dpi
+kmod-ebtables
+kmod-fs-cifs
+kmod-fs-exfat
+kmod-fs-ext4
+kmod-fs-ntfs
+kmod-fs-vfat
+kmod-fuse
+kmod-gl-sdk4-black_white_list
+kmod-gl-sdk4-dns-mark
+kmod-gl-sdk4-fan
+kmod-gl-sdk4-hw-check
+kmod-gl-sdk4-hw-info
+kmod-gl-sdk4-kmwan
+kmod-gl-sdk4-mpflow_statistics
+kmod-gl-sdk4-parental-control
+kmod-gl-sdk4-repeater
+kmod-gl-sdk4-tertf
+kmod-gpio-button-hotplug
+kmod-hwmon-core
+kmod-hwmon-pwmfan
+kmod-ifb
+kmod-ip6tables
+kmod-ipt-conntrack
+kmod-ipt-conntrack-extra
+kmod-ipt-conntrack-label
+kmod-ipt-core
+kmod-ipt-extra
+kmod-ipt-fullconenat
+kmod-ipt-ipopt
+kmod-ipt-ipset
+kmod-ipt-nat
+kmod-ipt-nat6
+kmod-ipt-nfqueue
+kmod-ipt-offload
+kmod-ipt-raw
+kmod-ipt-raw6
+kmod-ipt-tproxy
+kmod-leds-gpio
+kmod-lib-crc-ccitt
+kmod-lib-crc16
+kmod-lib-crc7
+kmod-lib-lzo
+kmod-lib-textsearch
+kmod-loop
+kmod-mac80211-intree
+kmod-mediatek_hnat
+kmod-mii
+kmod-morse-driver-usb
+kmod-mptcp
+kmod-mt_wifi
+kmod-mtfwd
+kmod-mtqos
+kmod-nf-conntrack
+kmod-nf-conntrack-netlink
+kmod-nf-conntrack-sip
+kmod-nf-conntrack6
+kmod-nf-flow
+kmod-nf-ipt
+kmod-nf-ipt6
+kmod-nf-nat
+kmod-nf-nat-sip
+kmod-nf-nat6
+kmod-nf-nathelper
+kmod-nf-nathelper-extra
+kmod-nf-reject
+kmod-nf-reject6
+kmod-nfnetlink
+kmod-nfnetlink-queue
+kmod-nft-bridge
+kmod-nft-core
+kmod-nft-queue
+kmod-nls-base
+kmod-nls-cp437
+kmod-nls-iso8859-1
+kmod-nls-utf8
+kmod-ovpn-dco-v2
+kmod-ppp
+kmod-pppoe
+kmod-pppox
+kmod-sched-cake
+kmod-sched-core
+kmod-scsi-core
+kmod-shortcut-fe
+kmod-shortcut-fe-cm
+kmod-slhc
+kmod-tun
+kmod-udptunnel4
+kmod-udptunnel6
+kmod-usb-acm
+kmod-usb-core
+kmod-usb-ehci
+kmod-usb-net
+kmod-usb-net-cdc-ether
+kmod-usb-net-cdc-ncm
+kmod-usb-net-huawei-cdc-ncm
+kmod-usb-net-ipheth
+kmod-usb-net-qmi-wwan
+kmod-usb-net-rndis
+kmod-usb-ohci
+kmod-usb-serial
+kmod-usb-serial-option
+kmod-usb-serial-wwan
+kmod-usb-storage
+kmod-usb-storage-uas
+kmod-usb-uhci
+kmod-usb-wdm
+kmod-usb2
+kmod-usb3
+kmod-veth
+kmod-warp
+kmod-wifidog-ng
+kmod-wireguard
+kmod-zram
+libamxa
+libamxb
+libamxc
+libamxd
+libamxj
+libamxm
+libamxo
+libamxp
+libamxrt
+libamxs
+libamxt
+libarchive
+libattr
+libavahi-client
+libavahi-dbus-support
+libblkid1
+libblobmsg-json20210516
+libbpf0
+libbz2-1.0
+libcap
+libcap-ng
+libcomerr0
+libcurl4
+libdaemon
+libdbus
+libedit
+libelf1
+libev
+libevent2-7
+libexif
+libexpat
+libext2fs2
+libffi
+libffmpeg-audio-dec
+libflac
+libfuse1
+libgcrypt
+libgmp10
+libgnutls
+libgpg-error
+libid3tag
+libimobiledevice
+libimtp
+libinih
+libip4tc2
+libip6tc2
+libiperf3
+libipset13
+libiwinfo-data
+libiwinfo-lua
+libiwinfo-lua54
+libiwinfo20210430
+libjpeg-turbo
+libjson-c5
+libjson-script20210516
+liblua5.1.5
+liblua5.4-5.4
+liblucihttp-lua
+liblucihttp0
+liblz4-1
+liblzma
+liblzo2
+libminiupnpc
+libmnl0
+libnatpmp1
+libncurses6
+libnetfilter-conntrack3
+libnetfilter-cthelper0
+libnetfilter-cttimeout1
+libnetfilter-queue1
+libnettle8
+libnfnetlink0
+libnftnl11
+libnghttp2-14
+libnl-core200
+libnl-genl200
+libnl-nf200
+libnl-route200
+libnl-tiny1
+libnl200
+libogg0
+libopenssl-conf
+libopenssl1.1
+libpcap1
+libpcre
+libplist
+libpopt0
+libprotobuf-c
+libreadline8
+libsahtrace
+libsqlite3-0
+libss2
+libtasn1
+libtirpc
+libubox-lua
+libubox20210516
+libubus-lua
+libubus20251202
+libuci-lua
+libuci-lua54
+libuci20130104
+libuclient20201210
+libunwind8
+liburing
+libusb-1.0-0
+libusbmuxd
+libusp
+libuspi
+libuspprotobuf
+libustream-openssl20201210
+libuuid1
+libuv1
+libvorbis
+libwolfssl5.2.0.99a5b54a
+libxml2
+libxtables12
+logd
+lsqlite3
+lsqlite3-lua5.4
+lua
+lua-amx
+lua-cjson
+lua-cjson-lua5.4
+lua-eco
+lua-eco-base64
+lua-eco-dns
+lua-eco-hmac
+lua-eco-http
+lua-eco-ip
+lua-eco-log
+lua-eco-md5
+lua-eco-mqtt
+lua-eco-netlink
+lua-eco-nl80211
+lua-eco-sha256
+lua-eco-socket
+lua-eco-ssl
+lua-eco-termios
+lua-eco-ubus
+lua-ffi-lua5.4
+lua-htmlparser
+lua5.4
+luabitop
+luasocket
+luci
+luci-app-firewall
+luci-app-opkg
+luci-base
+luci-compat
+luci-i18n-base-en
+luci-i18n-base-zh-cn
+luci-i18n-firewall-en
+luci-i18n-firewall-zh-cn
+luci-i18n-opkg-en
+luci-i18n-opkg-zh-cn
+luci-lib-base
+luci-lib-ip
+luci-lib-jsonc
+luci-lib-nixio
+luci-mod-admin-full
+luci-mod-network
+luci-mod-status
+luci-mod-system
+luci-proto-ipv6
+luci-proto-ppp
+luci-theme-bootstrap
+mii_mgr
+minidlna
+miniupnpd-iptables
+mod-amxb-ubus
+mod-amxb-usp
+mod-ba-cli
+mod-dmext
+mod-dmproxy
+mod-pcm-svc
+morse-firmware
+morse_cli
+mptun-core
+mtd
+mtkhnat_util
+netifd
+netifd-wifi-script
+netify-plm
+netify-proc-aggregator
+netify-proc-core
+netify-proc-flow-actions
+netify-sink-http
+netify-sink-log
+netify-sink-socket
+netifyd
+nftables-nojson
+nginx-ssl
+ntfs-3g
+ntfs-3g-utils
+odhcp6c
+odhcpd-ipv6only
+openssl-util
+openvpn-openssl
+openwrt-keyring
+opkg
+pcm-manager
+ppp
+ppp-mod-pppoe
+pppoe-discovery
+procd
+prplmesh
+rclone
+regs
+relayd
+resolveip
+rpcd
+rpcd-mod-file
+rpcd-mod-iwinfo
+rpcd-mod-luci
+rpcd-mod-rrdns
+rtty-openssl
+samba4-libs
+samba4-server
+samba4-utils
+smstools3
+sqlite3-cli
+sqm-scripts
+sudo
+swap-utils
+swconfig
+tailscale
+tc-tiny
+tcpdump-mini
+terminfo
+tor
+tor-geoip
+tunspeed
+ubi-utils
+uboot-envtools
+ubox
+ubus
+ubusd
+uci
+uclient-fetch
+uhttpd
+uhttpd-mod-ubus
+umdns
+unzip
+uqmi
+urandom-seed
+uriparser
+urngd
+usb-modeswitch
+usbmuxd
+usign
+vsftpd-tls
+wifi-profile
+wireguard-tools
+wireless-regdb
+wireless-tools
+wpa_supplicant_s1g
+wwan
+yajl
+zerotier
+zlib
+zoneinfo-core
+zram-swap
+
+
+===== OPKG INFO DIR (installed package names) =====
+8021xd
+adguardhome-conntrack
+amneziawg-tools
+amx-cli
+amxrt
+ated_ext
+attr
+avahi-dbus-daemon
+aw-s2s
+base-files
+bash
+bind-dig
+bind-libs
+blkid
+block-mount
+busybox
+ca-bundle
+ca-certificates
+cgi-io
+chat
+chrony-nts
+comgt-ncm
+comgt
+conntrack
+coreutils-timeout
+coreutils
+curl
+dbus
+dhcpdiscover
+dnscrypt-proxy2
+dnsmasq-full
+dnsproxy
+dosfstools
+dropbear
+e2fsprogs
+ebtables
+ethtool
+fcgi
+firewall
+flock
+fping
+fstools
+fuse-utils
+fwdd
+fwtool
+getrandom
+gl-line-graph
+gl-oui-rpc
+gl-sdk4-acl
+gl-sdk4-adguardhome
+gl-sdk4-arp-scan
+gl-sdk4-atp
+gl-sdk4-base-files
+gl-sdk4-cable
+gl-sdk4-carrier-monitor
+gl-sdk4-cellular
+gl-sdk4-clients
+gl-sdk4-cloud
+gl-sdk4-ddns
+gl-sdk4-dns
+gl-sdk4-dpi
+gl-sdk4-edgerouter
+gl-sdk4-firewall
+gl-sdk4-fullconenat
+gl-sdk4-guest
+gl-sdk4-igmp
+gl-sdk4-iot-wifi
+gl-sdk4-ipv6
+gl-sdk4-led
+gl-sdk4-local-access
+gl-sdk4-log
+gl-sdk4-logread
+gl-sdk4-lua-utils
+gl-sdk4-luci
+gl-sdk4-mpifd
+gl-sdk4-mtk-wifi-v2
+gl-sdk4-nas-exfat
+gl-sdk4-nas-utils
+gl-sdk4-nas-web
+gl-sdk4-netmode
+gl-sdk4-network-diag
+gl-sdk4-network-quality
+gl-sdk4-network
+gl-sdk4-ovpn-client
+gl-sdk4-ovpn-server
+gl-sdk4-p2p-daemon
+gl-sdk4-plugins
+gl-sdk4-portal
+gl-sdk4-qos
+gl-sdk4-repeater-v2
+gl-sdk4-rtty
+gl-sdk4-s2s
+gl-sdk4-security-scan
+gl-sdk4-sip_alg
+gl-sdk4-speedtest
+gl-sdk4-sqm
+gl-sdk4-switch-button
+gl-sdk4-system-check
+gl-sdk4-system
+gl-sdk4-tailscale
+gl-sdk4-tethering
+gl-sdk4-timer
+gl-sdk4-tor
+gl-sdk4-uci
+gl-sdk4-ui-account
+gl-sdk4-ui-acl-view
+gl-sdk4-ui-adguardhome
+gl-sdk4-ui-admin-password
+gl-sdk4-ui-advanced
+gl-sdk4-ui-bridge
+gl-sdk4-ui-btnsettings
+gl-sdk4-ui-cellular-detail
+gl-sdk4-ui-clients
+gl-sdk4-ui-cloud
+gl-sdk4-ui-contentprotection
+gl-sdk4-ui-core
+gl-sdk4-ui-dnsview
+gl-sdk4-ui-dynamicdns
+gl-sdk4-ui-edgerouter
+gl-sdk4-ui-ethernet-port
+gl-sdk4-ui-firewallview
+gl-sdk4-ui-flowstatistics
+gl-sdk4-ui-goodpas
+gl-sdk4-ui-home
+gl-sdk4-ui-igmp
+gl-sdk4-ui-internet
+gl-sdk4-ui-ipv6
+gl-sdk4-ui-login
+gl-sdk4-ui-logview
+gl-sdk4-ui-management-control
+gl-sdk4-ui-mesh
+gl-sdk4-ui-multiwan
+gl-sdk4-ui-nasview
+gl-sdk4-ui-netadvanced
+gl-sdk4-ui-netnat
+gl-sdk4-ui-network-quality
+gl-sdk4-ui-overview
+gl-sdk4-ui-ovpnserver
+gl-sdk4-ui-parental-control
+gl-sdk4-ui-plugins
+gl-sdk4-ui-process
+gl-sdk4-ui-qos
+gl-sdk4-ui-reset
+gl-sdk4-ui-secure-scan
+gl-sdk4-ui-sms
+gl-sdk4-ui-sqm
+gl-sdk4-ui-tailscaleview
+gl-sdk4-ui-timedtask
+gl-sdk4-ui-timezone
+gl-sdk4-ui-torview
+gl-sdk4-ui-upgrade
+gl-sdk4-ui-upnp
+gl-sdk4-ui-vlan
+gl-sdk4-ui-vpn-client
+gl-sdk4-ui-vpndashboard
+gl-sdk4-ui-welcome
+gl-sdk4-ui-wgserver
+gl-sdk4-ui-wireless
+gl-sdk4-ui-zerotierview
+gl-sdk4-upgrade
+gl-sdk4-upnp
+gl-sdk4-utils
+gl-sdk4-vlan-subnet
+gl-sdk4-vpn-client
+gl-sdk4-vpn-policy
+gl-sdk4-vpn-utils
+gl-sdk4-webdav
+gl-sdk4-wg-client
+gl-sdk4-wg-server
+gl-sdk4-wifi
+gl-sdk4-zerotier
+gl-sdk5-mesh
+gl-wireless-calibration
+gl-wld
+halow-wifi-script
+hostapd-common
+hostapd_s1g
+ip-bridge
+ip-full
+ip6tables
+iperf3
+ipset
+iptables-mod-conntrack-extra
+iptables-mod-extra
+iptables-mod-fullconenat
+iptables-mod-ipopt
+iptables-mod-nfqueue
+iptables-mod-tproxy
+iptables
+iw
+iwinfo
+jansson4
+jq
+jshn
+jsonfilter
+kernel
+kmod-amneziawg
+kmod-arptables
+kmod-asn1-decoder
+kmod-br-netfilter
+kmod-cfg80211-intree
+kmod-conninfra
+kmod-crypto-acompress
+kmod-crypto-aead
+kmod-crypto-arc4
+kmod-crypto-ccm
+kmod-crypto-chacha20poly1305
+kmod-crypto-cmac
+kmod-crypto-crc32c
+kmod-crypto-ctr
+kmod-crypto-des
+kmod-crypto-ecb
+kmod-crypto-gcm
+kmod-crypto-gf128
+kmod-crypto-ghash
+kmod-crypto-hash
+kmod-crypto-hmac
+kmod-crypto-kpp
+kmod-crypto-lib-chacha20
+kmod-crypto-lib-chacha20poly1305
+kmod-crypto-lib-curve25519
+kmod-crypto-lib-poly1305
+kmod-crypto-manager
+kmod-crypto-md4
+kmod-crypto-md5
+kmod-crypto-null
+kmod-crypto-pcompress
+kmod-crypto-rng
+kmod-crypto-seqiv
+kmod-crypto-sha256
+kmod-crypto-sha512
+kmod-dpi
+kmod-ebtables
+kmod-fs-cifs
+kmod-fs-exfat
+kmod-fs-ext4
+kmod-fs-ntfs
+kmod-fs-vfat
+kmod-fuse
+kmod-gl-sdk4-black_white_list
+kmod-gl-sdk4-dns-mark
+kmod-gl-sdk4-fan
+kmod-gl-sdk4-hw-check
+kmod-gl-sdk4-hw-info
+kmod-gl-sdk4-kmwan
+kmod-gl-sdk4-mpflow_statistics
+kmod-gl-sdk4-parental-control
+kmod-gl-sdk4-repeater
+kmod-gl-sdk4-tertf
+kmod-gpio-button-hotplug
+kmod-hwmon-core
+kmod-hwmon-pwmfan
+kmod-ifb
+kmod-ip6tables
+kmod-ipt-conntrack-extra
+kmod-ipt-conntrack-label
+kmod-ipt-conntrack
+kmod-ipt-core
+kmod-ipt-extra
+kmod-ipt-fullconenat
+kmod-ipt-ipopt
+kmod-ipt-ipset
+kmod-ipt-nat
+kmod-ipt-nat6
+kmod-ipt-nfqueue
+kmod-ipt-offload
+kmod-ipt-raw
+kmod-ipt-raw6
+kmod-ipt-tproxy
+kmod-leds-gpio
+kmod-lib-crc-ccitt
+kmod-lib-crc16
+kmod-lib-crc7
+kmod-lib-lzo
+kmod-lib-textsearch
+kmod-loop
+kmod-mac80211-intree
+kmod-mediatek_hnat
+kmod-mii
+kmod-morse-driver-usb
+kmod-mptcp
+kmod-mt_wifi
+kmod-mtfwd
+kmod-mtqos
+kmod-nf-conntrack-netlink
+kmod-nf-conntrack-sip
+kmod-nf-conntrack
+kmod-nf-conntrack6
+kmod-nf-flow
+kmod-nf-ipt
+kmod-nf-ipt6
+kmod-nf-nat-sip
+kmod-nf-nat
+kmod-nf-nat6
+kmod-nf-nathelper-extra
+kmod-nf-nathelper
+kmod-nf-reject
+kmod-nf-reject6
+kmod-nfnetlink-queue
+kmod-nfnetlink
+kmod-nft-bridge
+kmod-nft-core
+kmod-nft-queue
+kmod-nls-base
+kmod-nls-cp437
+kmod-nls-iso8859-1
+kmod-nls-utf8
+kmod-ovpn-dco-v2
+kmod-ppp
+kmod-pppoe
+kmod-pppox
+kmod-sched-cake
+kmod-sched-core
+kmod-scsi-core
+kmod-shortcut-fe-cm
+kmod-shortcut-fe
+kmod-slhc
+kmod-tun
+kmod-udptunnel4
+kmod-udptunnel6
+kmod-usb-acm
+kmod-usb-core
+kmod-usb-ehci
+kmod-usb-net-cdc-ether
+kmod-usb-net-cdc-ncm
+kmod-usb-net-huawei-cdc-ncm
+kmod-usb-net-ipheth
+kmod-usb-net-qmi-wwan
+kmod-usb-net-rndis
+kmod-usb-net
+kmod-usb-ohci
+kmod-usb-serial-option
+kmod-usb-serial-wwan
+kmod-usb-serial
+kmod-usb-storage-uas
+kmod-usb-storage
+kmod-usb-uhci
+kmod-usb-wdm
+kmod-usb2
+kmod-usb3
+kmod-veth
+kmod-warp
+kmod-wifidog-ng
+kmod-wireguard
+kmod-zram
+libamxa
+libamxb
+libamxc
+libamxd
+libamxj
+libamxm
+libamxo
+libamxp
+libamxrt
+libamxs
+libamxt
+libarchive
+libatomic1
+libattr
+libavahi-client
+libavahi-dbus-support
+libblkid1
+libblobmsg-json20210516
+libbpf0
+libbz2-1.0
+libc
+libcap-ng
+libcap
+libcomerr0
+libcurl4
+libdaemon
+libdbus
+libedit
+libelf1
+libev
+libevent2-7
+libexif
+libexpat
+libext2fs2
+libffi
+libffmpeg-audio-dec
+libflac
+libfuse1
+libgcc1
+libgcrypt
+libgmp10
+libgnutls
+libgpg-error
+libid3tag
+libimobiledevice
+libimtp
+libinih
+libip4tc2
+libip6tc2
+libiperf3
+libipset13
+libiwinfo-data
+libiwinfo-lua
+libiwinfo-lua54
+libiwinfo20210430
+libjpeg-turbo
+libjson-c5
+libjson-script20210516
+liblua5.1.5
+liblua5.4-5.4
+liblucihttp-lua
+liblucihttp0
+liblz4-1
+liblzma
+liblzo2
+libminiupnpc
+libmnl0
+libnatpmp1
+libncurses6
+libnetfilter-conntrack3
+libnetfilter-cthelper0
+libnetfilter-cttimeout1
+libnetfilter-queue1
+libnettle8
+libnfnetlink0
+libnftnl11
+libnghttp2-14
+libnl-core200
+libnl-genl200
+libnl-nf200
+libnl-route200
+libnl-tiny1
+libnl200
+libogg0
+libopenssl-conf
+libopenssl1.1
+libpcap1
+libpcre
+libplist
+libpopt0
+libprotobuf-c
+libpthread
+libreadline8
+librt
+libsahtrace
+libsqlite3-0
+libss2
+libstdcpp6
+libtasn1
+libtirpc
+libubox-lua
+libubox20210516
+libubus-lua
+libubus20251202
+libuci-lua
+libuci-lua54
+libuci20130104
+libuclient20201210
+libunwind8
+liburing
+libusb-1.0-0
+libusbmuxd
+libusp
+libuspi
+libuspprotobuf
+libustream-openssl20201210
+libuuid1
+libuv1
+libvorbis
+libwolfssl5.2.0.99a5b54a
+libxml2
+libxtables12
+logd
+lsqlite3-lua5.4
+lsqlite3
+lua-amx
+lua-cjson-lua5.4
+lua-cjson
+lua-eco-base64
+lua-eco-dns
+lua-eco-hmac
+lua-eco-http
+lua-eco-ip
+lua-eco-log
+lua-eco-md5
+lua-eco-mqtt
+lua-eco-netlink
+lua-eco-nl80211
+lua-eco-sha256
+lua-eco-socket
+lua-eco-ssl
+lua-eco-termios
+lua-eco-ubus
+lua-eco
+lua-ffi-lua5.4
+lua-htmlparser
+lua
+lua5.4
+luabitop
+luasocket
+luci-app-firewall
+luci-app-opkg
+luci-base
+luci-compat
+luci-i18n-base-en
+luci-i18n-base-zh-cn
+luci-i18n-firewall-en
+luci-i18n-firewall-zh-cn
+luci-i18n-opkg-en
+luci-i18n-opkg-zh-cn
+luci-lib-base
+luci-lib-ip
+luci-lib-jsonc
+luci-lib-nixio
+luci-mod-admin-full
+luci-mod-network
+luci-mod-status
+luci-mod-system
+luci-proto-ipv6
+luci-proto-ppp
+luci-theme-bootstrap
+luci
+mii_mgr
+minidlna
+miniupnpd-iptables
+mod-amxb-ubus
+mod-amxb-usp
+mod-ba-cli
+mod-dmext
+mod-dmproxy
+mod-pcm-svc
+morse-firmware
+morse_cli
+mptun-core
+mtd
+mtkhnat_util
+netifd-wifi-script
+netifd
+netify-plm
+netify-proc-aggregator
+netify-proc-core
+netify-proc-flow-actions
+netify-sink-http
+netify-sink-log
+netify-sink-socket
+netifyd
+nftables-nojson
+nginx-ssl
+ntfs-3g-utils
+ntfs-3g
+odhcp6c
+odhcpd-ipv6only
+openssl-util
+openvpn-openssl
+openwrt-keyring
+opkg
+pcm-manager
+ppp-mod-pppoe
+ppp
+pppoe-discovery
+procd
+prplmesh
+rclone
+regs
+relayd
+resolveip
+rpcd-mod-file
+rpcd-mod-iwinfo
+rpcd-mod-luci
+rpcd-mod-rrdns
+rpcd
+rtty-openssl
+samba4-libs
+samba4-server
+samba4-utils
+smstools3
+sqlite3-cli
+sqm-scripts
+sudo
+swap-utils
+swconfig
+tailscale
+tc-tiny
+tcpdump-mini
+terminfo
+tor-geoip
+tor
+tunspeed
+ubi-utils
+uboot-envtools
+ubox
+ubus
+ubusd
+uci
+uclient-fetch
+uhttpd-mod-ubus
+uhttpd
+umdns
+unzip
+uqmi
+urandom-seed
+uriparser
+urngd
+usb-modeswitch
+usbmuxd
+usign
+vsftpd-tls
+wifi-profile
+wireguard-tools
+wireless-regdb
+wireless-tools
+wpa_supplicant_s1g
+wwan
+yajl
+zerotier
+zlib
+zoneinfo-core
+zram-swap
+
+
+===== FULL `opkg status` (all 613 records) =====
+Package: kmod-gl-sdk4-parental-control
+Version: 5.4.211+git-2026.323.32528-2a93cb0-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-ipt-conntrack
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-logread
+Version: git-2026.300.08030-ec3302e-1
+Depends: libc, gl-sdk4-uci
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-usb-storage
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-scsi-core, kmod-usb-core
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: terminfo
+Version: 6.2-3
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libuci-lua
+Version: 2021-04-14-4b3db117-5
+Depends: libc, libuci20130104, liblua5.1.5
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: pcm-manager
+Version: v0.25.0-1
+Depends: libc, amxrt, libamxc, libamxd, libamxp, libamxb, libamxo, libamxm, libamxj, libsahtrace, mod-dmext, mod-pcm-svc, libxml2, libarchive, libopenssl1.1
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-ipt-nfqueue
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-ipt-core, kmod-nfnetlink-queue
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: amx-cli
+Version: v0.6.0-1
+Depends: libc, libamxc, libamxp, libamxt, libamxm, libamxj, libevent2-7, yajl
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: iwinfo
+Version: 2022-04-26-dc6847eb-1
+Depends: libc, libiwinfo20210430
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: wifi-profile
+Version: 1-r15812+934-46b6ee7ffc
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: yajl
+Version: 2.1.0-2
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: lua-htmlparser
+Version: 2023-04-06-5ce9a775-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: nftables-nojson
+Version: 0.9.6-3
+Depends: libc, kmod-nft-core, libnftnl11
+Provides: nftables
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-system-check
+Version: git-2026.327.53089-863220e-1
+Depends: libc, busybox
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: liblucihttp0
+Version: 2021-06-11-3dc89af4-1
+Depends: libc
+Provides: liblucihttp
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1796280065
+
+Package: wpa_supplicant_s1g
+Version: 2.1.0-2
+Depends: libc, libnl-tiny1, libwolfssl5.2.0.99a5b54a
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: tcpdump-mini
+Version: 4.9.3-4
+Depends: libc, libpcap1
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1796280253
+
+Package: kmod-lib-textsearch
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: cgi-io
+Version: 2022-08-10-901b0f04-21
+Depends: libc, libubox20210516, libubus20251202
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: luci-lib-base
+Version: git-20.232.39649-1f6dc29
+Depends: libc, lua, luci-lib-nixio, luci-lib-ip, luci-lib-jsonc, liblucihttp-lua
+Status: install user installed
+Architecture: all
+Installed-Time: 1796280065
+
+Package: lua-eco-mqtt
+Version: 4.1.10-2
+Depends: libc, lua-eco, lua-eco-socket, lua-eco-ssl
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libc
+Version: 1.1.24-3
+Depends: libgcc
+Status: install hold installed
+Essential: yes
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-ebtables
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-ipt-core
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: ntfs-3g-utils
+Version: 2022.10.3-1
+Depends: libc, ntfs-3g, libgcrypt, libuuid1
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libbz2-1.0
+Version: 1.0.8-1
+Depends: libc
+Provides: libbz2
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-cellular-detail
+Version: git-2026.307.32387-a7004f8-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: lua-eco-ssl
+Version: 4.1.10-2
+Depends: libc, lua-eco, libopenssl1.1, lua-eco-socket
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: avahi-dbus-daemon
+Version: 0.8-7
+Depends: libc, libavahi-dbus-support, libexpat, librt, libdaemon
+Provides: avahi-daemon
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/avahi/avahi-daemon.conf 65650c663773acb2c2e25e5a4158a5970cc74def4ff7f26f927819e6ab66c33a
+Installed-Time: 1795749269
+
+Package: lua-eco-nl80211
+Version: 4.1.10-2
+Depends: libc, lua-eco, lua-eco-netlink
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-security-scan
+Version: git-2026.197.27808-839c9fb-1
+Depends: libc, lua, gl-sdk4-firewall, gl-sdk4-wifi
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-crypto-gf128
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: opkg
+Version: 2021-06-13-1bf042dd-1
+Depends: libc, uclient-fetch, libpthread, libubox20210516
+Status: install user installed
+Essential: yes
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/opkg.conf f38c19f696ea87c0b30eb5bfeb8657237f4625e1a749c58b99f01595edfb6446
+ /etc/opkg/customfeeds.conf 61d1f3aa62fe977614ed0c2f0ad3b2ee2f7b451bfb34812071d86d31a4d43d4a
+Installed-Time: 1795749269
+
+Package: iptables-mod-extra
+Version: 1.8.7-1
+Depends: libc, iptables, kmod-ipt-extra
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-clients
+Version: git-2026.306.43103-fa94445-1
+Depends: libc, lua, libuci-lua, libubox-lua, libubus-lua, kmod-gl-sdk4-tertf, iwinfo, luasocket
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/config/gl_block e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+Installed-Time: 1795749269
+
+Package: gl-sdk4-rtty
+Version: git-2026.257.33403-a883ab6-1
+Depends: libc, rtty-openssl
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-usb-core
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-nls-base
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: luci-app-opkg
+Version: git-22.154.41894-1cf976c
+Depends: libc, opkg
+Status: install user installed
+Architecture: all
+Installed-Time: 1796280065
+
+Package: kmod-usb-storage-uas
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-usb-storage
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libpthread
+Version: 1.1.24-3
+Depends: libgcc1
+Status: install hold installed
+Essential: yes
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: ubus
+Version: 2025-12-02-3cc98db1-2
+Depends: libc, libubus20251202, libblobmsg-json20210516, ubusd
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: iw
+Version: 5.9-8fab0c9e-3
+Depends: libc, libnl-tiny1
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libiperf3
+Version: 3.10-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-clients
+Version: git-2026.308.26952-7dd3884-1
+Depends: libc, gl-sdk4-ui-core, gl-sdk4-clients
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-crypto-manager
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-crypto-aead, kmod-crypto-hash, kmod-crypto-pcompress
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-crypto-pcompress
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libuci20130104
+Version: 2021-04-14-4b3db117-5
+Depends: libc, libubox20210516
+Provides: libuci
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libnetfilter-queue1
+Version: 1.0.5-4
+Depends: libc, libmnl0, libnfnetlink0
+Provides: libnetfilter-queue
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: rpcd
+Version: 2022-02-19-8d26a1ba-1
+Depends: libc, libubus20251202, libubox20210516, libuci20130104, libblobmsg-json20210516, libjson-c5
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/config/rpcd 1a40da0ebe45b1afd131dfc4650592913e38445e7fe42f96d3b95ad5151ac0e6
+Installed-Time: 1795749269
+
+Package: busybox
+Version: 1.33.2-3
+Depends: libc
+Conflicts: busybox-selinux
+Status: install user installed
+Essential: yes
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-crypto-ctr
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-crypto-manager, kmod-crypto-seqiv
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-repeater-v2
+Version: git-2026.317.11961-b6e067b-1
+Depends: libc, libuci-lua, libuci-lua54, gl-oui-rpc, gl-sdk4-wifi, libiwinfo-lua54, lua-eco-ubus, lua-eco-log, lua-eco-nl80211, lua-eco-ip, lua-eco-http, lua-cjson-lua5.4, lua-htmlparser, kmod-gl-sdk4-repeater
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-usb-net-qmi-wwan
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-usb-net, kmod-usb-wdm
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-tailscale
+Version: git-2026.115.30503-5e77334-1
+Depends: libc, coreutils, coreutils-timeout, tailscale, libuci-lua
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/config/tailscale 3e5b81adeee7a7e367b8ebe268ee7a57ffd062697bead31fe173e7faca8cae29
+Installed-Time: 1795749269
+
+Package: luci-lib-ip
+Version: git-20.250.76529-62505bd
+Depends: libc, liblua5.1.5, libnl-tiny1
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1796280065
+
+Package: kmod-hwmon-pwmfan
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-hwmon-core
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: ip-full
+Version: 6.3.0-1
+Depends: libc, libnl-tiny1, libbpf0
+Provides: ip
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-gl-sdk4-mpflow_statistics
+Version: 5.4.211+git-2026.155.14957-34bbb87-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: jq
+Version: 1.6-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: chat
+Version: 2.4.8.git-2020-10-03-3
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-nfnetlink
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: zram-swap
+Version: 8
+Depends: libc, kmod-zram
+Status: install user installed
+Architecture: all
+Installed-Time: 1796280234
+
+Package: libubus-lua
+Version: 2025-12-02-3cc98db1-2
+Depends: libc, libubus20251202, liblua5.1.5
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: umdns
+Version: 2021-01-26-78aa36b0-3
+Depends: libc, libubox20210516, libubus20251202, libblobmsg-json20210516
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/config/umdns eae58a0eb9dd1c56969562fa37cf410a22bdce7c95460c63da53f24a4cce4495
+Installed-Time: 1795749269
+
+Package: gl-line-graph
+Version: git-2026.309.25245-5b2c3ff-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-ipt-tproxy
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-ipt-conntrack, kmod-nf-conntrack6, kmod-ip6tables, kmod-ipt-core
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-crypto-hash
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ovpn-server
+Version: git-2026.313.14465-c085dbd-1
+Depends: libc, gl-sdk4-utils, gl-sdk4-uci, jansson4, openvpn-openssl, openssl-util, resolveip, gl-sdk4-log, gl-oui-rpc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-nf-reject6
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-ipt-fullconenat
+Version: 5.4.211+2023-01-01-74c5e6f3-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-nf-ipt, kmod-nf-nat, kmod-nf-ipt6, kmod-nf-nat6
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-network
+Version: git-2026.308.24014-61d893d-1
+Depends: libc, libuci-lua, gl-sdk4-lua-utils
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-tun
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-crypto-aead
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-crypto-null
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libiwinfo-lua
+Version: 2022-04-26-dc6847eb-1
+Depends: libc, libiwinfo20210430, liblua5.1.5
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-usb-wdm
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-usb-core
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: lua-eco-md5
+Version: 4.1.10-2
+Depends: libc, lua-eco
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-igmp
+Version: git-2026.195.27656-3bbb047-1
+Depends: libc, gl-sdk4-ui-core, gl-sdk4-igmp
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: bash
+Version: 5.1-2
+Depends: libc, libncurses6, libreadline8
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/bash.bashrc 096d8e6a4da75033f12dc764cd45055e922cdba8292f3c22216f7d5c9ed6e454
+Installed-Time: 1795749269
+
+Package: libtasn1
+Version: 4.16.0-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: swconfig
+Version: 12
+Depends: libc, libuci20130104, libnl-tiny1
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: ebtables
+Version: 2018-06-27-48cff25d-1
+Depends: libc, kmod-ebtables
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-timer
+Version: git-2026.173.07554-fed7bd9-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libdbus
+Version: 1.13.12-1
+Depends: libc, libpthread
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-br-netfilter
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-ipt-core
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-crypto-md4
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-crypto-hash
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1796280229
+
+Package: liblzma
+Version: 5.2.5-3
+Depends: libc, libpthread
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-crypto-md5
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-crypto-hash
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1796280235
+
+Package: luci-mod-system
+Version: git-22.130.00635-21f99bd
+Depends: libc, luci-base
+Status: install user installed
+Architecture: all
+Installed-Time: 1796280066
+
+Package: openssl-util
+Version: 1.1.1q-1
+Depends: libc, libopenssl1.1, libopenssl-conf
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-igmp
+Version: git-2026.026.36136-3e0f909-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-nf-flow
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-nf-conntrack
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libnl-tiny1
+Version: 2020-08-05-c291088f-2
+Depends: libc
+Provides: libnl-tiny
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-timedtask
+Version: git-2026.247.13722-45ee895-1
+Depends: libc, gl-sdk4-ui-core, gl-sdk4-timer
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-lib-crc-ccitt
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: uriparser
+Version: 0.9.3-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: liblzo2
+Version: 2.10-4
+Depends: libc
+Provides: liblzo
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: getrandom
+Version: 2020-10-25-9ef88681-2
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-network-quality
+Version: git-2026.295.26258-1103a6f-1
+Depends: libc, gl-oui-rpc, gl-sdk4-lua-utils, gl-sdk4-dns, libuci-lua, libuci-lua54, lua-eco-ubus, lua-eco-log, lua-cjson-lua5.4, gl-sdk4-speedtest
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: netify-sink-socket
+Version: 2026-10-01-1.2.1-13
+Depends: netifyd (= 2026-10-01-5.2.17-1), libc, netifyd, libstdcpp6
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/netifyd/netify-sink-socket.json 1f6175e216da69cfe694493c01f995d305f1080da7372d3810e9f29921b74f3a
+ /etc/netifyd/plugins.d/10-netify-sink-socket.conf bae942792109daaeae40f386a97f934574633dbccc60738c0b7ccea9d49edf95
+Installed-Time: 1796280186
+
+Package: kmod-asn1-decoder
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libgcrypt
+Version: 1.8.7-2
+Depends: libc, libgpg-error
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libustream-openssl20201210
+Version: 2022-01-16-868fd881-1
+Depends: libc, libubox20210516, libopenssl1.1
+Provides: libustream-openssl
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: adguardhome-conntrack
+Version: 0.107.73-2
+Depends: libc, ca-bundle
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libev
+Version: 4.31-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libprotobuf-c
+Version: 1.4.0-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: luci-theme-bootstrap
+Version: git-22.084.39047-f1d687e
+Depends: libc
+Status: install user installed
+Architecture: all
+Installed-Time: 1796280067
+
+Package: libusb-1.0-0
+Version: 1.0.24-4
+Depends: libc, libpthread, librt
+Provides: libusb-1.0
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-nf-nathelper
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-nf-nat
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-pppoe
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-ppp, kmod-pppox
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libuuid1
+Version: 2.36.1-2
+Depends: libc, librt
+Provides: libuuid
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-gl-sdk4-tertf
+Version: 5.4.211+git-2026.316.13309-60cd769-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-br-netfilter, kmod-arptables
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-usb-net-huawei-cdc-ncm
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-usb-net, kmod-usb-net-cdc-ncm, kmod-usb-wdm
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: tunspeed
+Version: git-2026.327.82538-323f6aa-1
+Depends: libc, libgcc1
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libcap
+Version: 2.43-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libavahi-client
+Version: 0.8-7
+Depends: libc, avahi-dbus-daemon
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libcap-ng
+Version: 0.8.1-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-pppox
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-ppp
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-veth
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-reset
+Version: git-2026.173.36963-841fb2b-1
+Depends: libc, gl-sdk4-ui-core
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-parental-control
+Version: git-2026.259.41352-2d4fc4a-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-ipt-conntrack
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-ipt-core, kmod-nf-conntrack
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-nf-reject
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-core
+Version: git-2026.315.08458-e39b2f2-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: netifd-wifi-script
+Version: 1.0.0-6
+Depends: libc, netifd
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-mac80211-intree
+Version: 5.4.211+TEST-33
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-cfg80211-intree, kmod-crypto-cmac, kmod-crypto-ccm, kmod-crypto-gcm
+Conflicts: kmod-mac80211, kmod-cfg80211
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-management-control
+Version: git-2026.231.39375-d9aa4ea-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: halow-wifi-script
+Version: 4
+Depends: libc, morse-firmware, morse_cli, netifd, iw, iwinfo, hostapd-common, hostapd_s1g, wpa_supplicant_s1g, netifd-wifi-script
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-lib-crc16
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: base-files
+Version: 1449-r15812+934-46b6ee7ffc
+Depends: libc, netifd, jsonfilter, usign, openwrt-keyring, ubi-utils, fstools, fwtool
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/ethers 56bda09b0aa3d1e88107bfa8a1c6e4449d5c1f47245dc1c4037ff9b5db163b7c
+ /etc/group 45e8cab268d4a2254d48ccb1f889630047e81758de54a614cad5449fdbebe19c
+ /etc/hosts c1a978d90673437b35fa9494e0a54294062c152bb653d490b718052ab88447fd
+ /etc/inittab 5de65f32a9408aaefa7ec93612fdcef911fecd502a791db4d12a72710b7588e4
+ /etc/iproute2/rt_protos a0712b1771c8d5f3e0dcf9a6314880e71aa3498ea1ae873535bdfcf70d814061
+ /etc/iproute2/rt_tables f771e2b81741f70e3faf658dc504f0dc048672fc8caaadea15e46c35da3de8f8
+ /etc/passwd 6a451aa33393f47ade89b8bce4d9711818c2630394c3967265ffed276bb25a55
+ /etc/profile c7e4ca53232e015d6f7262ed48bf964a7ee995d034e34a36589c51a110af4daa
+ /etc/protocols 7d551355d5540b07b9d86e623cbbc4abecbb94d2a662b3afcc917940eb0e3d52
+ /etc/rc.local 7f4666e0f6d69c2f43b6b6ab9cc6c0056961d60424384f6ceb10bdc9871176b8
+ /etc/services 754ccc71ca347bc79ac4c45139d416b7cf1e65a919dad1db15613a216cd6b9cc
+ /etc/shadow ccbbfeee2dd560403fea13f7f431ebd21d9bb4b3d41e48e892013fa451f91cc4
+ /etc/shells 8b35ce73c18161a7d7ed16fa244410993bd031515260e3e0c11749047df48d0a
+ /etc/shinit 7e7648d7bc6eb02fe0b24a87425d7d4ffc6600abd19f0954616662ce924f2446
+ /etc/sysctl.conf c02fe88dc055a1eaee9e7cb631760a3a5a9cea55610b42aa45196838c6f1a55e
+ /etc/sysupgrade.conf 9e87b05fe2f12c84d1c465b396322748479f64bc40e5bab061887f0bd95020a6
+Installed-Time: 1795749269
+
+Package: kmod-nf-nat
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-nf-conntrack
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libpcre
+Version: 8.44-3
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: relayd
+Version: 2020-04-25-f4d759be-1
+Depends: libc, libubox20210516
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libexif
+Version: 0.6.22-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libjson-script20210516
+Version: 2021-05-16-b14c4688-2
+Depends: libc, libubox20210516
+Provides: libjson-script
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-cloud
+Version: git-2026.303.33832-3b172b1-1
+Depends: libc, gl-sdk4-ui-core, gl-sdk4-cloud
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-crypto-crc32c
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-crypto-hash
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-acl-view
+Version: git-2026.303.33832-3b172b1-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: dnsproxy
+Version: 0.79.0-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/dnsproxy/dnsproxy.yaml 5914f09f03cbd327e445788df82dc75f4a614b7e9a884825f647c38aaa945f82
+Installed-Time: 1795749269
+
+Package: dosfstools
+Version: 4.1-4
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: netify-proc-flow-actions
+Version: 2026-10-01-1.2.18-3
+Depends: netifyd (= 2026-10-01-5.2.17-1), netify-plm (= 2026-10-01-1.2.4-3), libc, netifyd, netify-plm, zoneinfo-core, libstdcpp6, libnetfilter-conntrack3, kmod-ipt-conntrack-label, libnetfilter-conntrack3, libipset13, kmod-ipt-ipset, nftables
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/netifyd/netify-proc-flow-actions.json ca49736f2752672b08354217560a88e66b2dcae5938b57b92e7e75014e4a454e
+ /etc/netifyd/plugins.d/10-netify-proc-flow-actions.conf b183bacadd8e970b4e0afd2d75b1b9c7331165373a603738b71b89c15c2fe7b4
+Installed-Time: 1796280185
+
+Package: kmod-gl-sdk4-hw-info
+Version: 5.4.211+git-2026.085.22538-317b10e-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), uboot-envtools
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-acl
+Version: git-2025.042.14435-c2946a3-1
+Depends: libc, libuci-lua
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: fcgi
+Version: 2.4.2-1
+Depends: libc, libpthread
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: coreutils
+Version: 8.32-6
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: netifd
+Version: 2021-10-30-8f82742c-1
+Depends: libc, libuci20130104, libnl-tiny1, libubus20251202, ubus, ubusd, jshn, libubox20210516
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/udhcpc.user 4dabffbc2110a29e01babc63d9b8db94da49efd3ed784d35b49a559ac8ce7035
+Installed-Time: 1795749269
+
+Package: kmod-ipt-raw
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-ipt-core
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-zerotierview
+Version: git-2026.231.39375-d9aa4ea-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libnl-route200
+Version: 3.5.0-1
+Depends: libc, libnl-core200
+Provides: libnl-route
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libplist
+Version: 2.2.0-2
+Depends: libc, libxml2
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-wireless-calibration
+Version: git-2026.315.28889-fa8783f-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-iot-wifi
+Version: git-2026.282.07159-18f5840-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-netadvanced
+Version: git-2026.231.39375-d9aa4ea-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-mtqos
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: uboot-envtools
+Version: 2021.01-17
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libimtp
+Version: v2.7.0-1
+Depends: libc, libamxc, libsahtrace, uriparser
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-usb-ohci
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-usb-core
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-gl-sdk4-repeater
+Version: 5.4.211+git-2026.317.11961-b6e067b-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-utils
+Version: git-2026.314.31698-1b76b36-1
+Depends: libc, gl-sdk4-uci, libubus20251202, libblobmsg-json20210516, libcurl4, ethtool, swconfig, jansson4, uci, ubus, jshn, flock, coreutils-timeout
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: zerotier
+Version: 1.14.1-1
+Depends: libc, libpthread, libstdcpp6, kmod-tun, ip, libminiupnpc, libnatpmp1, libatomic1
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/config/zerotier ca06cf1cd6d28a64ffddb1950505d8a9e7523cdd9be0f780e2955c69508005f5
+Installed-Time: 1795749269
+
+Package: kmod-mii
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: procd
+Version: 2021-03-08-2cfc26f8-1
+Depends: libc, ubusd, ubus, libjson-script20210516, ubox, libubox20210516, libubus20251202, libblobmsg-json20210516, libjson-c5, jshn
+Conflicts: procd-selinux
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libarchive
+Version: 3.5.1-1
+Depends: libc, zlib, liblzma, libbz2-1.0, libexpat, libopenssl1.1
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: resolveip
+Version: 2
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: attr
+Version: 2.4.48-2
+Depends: libc, libattr
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: liburing
+Version: 0.7-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libbpf0
+Version: 5.10.10-2
+Depends: libc, libelf1
+Provides: libbpf
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-crypto-hmac
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-crypto-hash, kmod-crypto-manager
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-crypto-sha256
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-crypto-hash
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-vlan
+Version: git-2026.330.15939-b11998e-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-qos
+Version: git-2026.313.07959-7e03c92-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: ubusd
+Version: 2025-12-02-3cc98db1-2
+Depends: libc, libubox20210516, libblobmsg-json20210516
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libnl200
+Version: 3.5.0-1
+Depends: libc, libnl-genl200, libnl-route200, libnl-nf200
+Provides: libnl
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-adguardhome
+Version: git-2026.330.33471-959f76c-1
+Depends: libc, adguardhome-conntrack, kmod-loop
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/config/adguardhome 96318f89f3b6347b72036ab283adb708475df7da8ec79debbb7db00ccbcb4635
+ /etc/AdGuardHome/config.yaml ff4f968bbd1368f88e7b9f2eeec06b182ab086ef6985a5462fef350f6ef3bcca
+Installed-Time: 1795749269
+
+Package: lua-eco
+Version: 4.1.10-2
+Depends: libc, liblua5.4-5.4, libunwind8
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libnetfilter-conntrack3
+Version: 1.0.8-1
+Depends: libc, libnfnetlink0, kmod-nf-conntrack-netlink, libmnl0
+Provides: libnetfilter-conntrack
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libflac
+Version: 1.3.3-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-nf-nat6
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-nf-conntrack6, kmod-nf-nat
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-crypto-acompress
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1796280231
+
+Package: gl-sdk4-vpn-utils
+Version: git-2026.197.50052-82277bb-1
+Depends: libc, lua-cjson-lua5.4, lua-eco-http, lua5.4, libopenssl1.1, lua-eco-socket
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libwolfssl5.2.0.99a5b54a
+Version: 5.2.0-stable-2
+Depends: libc
+Provides: libcyassl, libwolfssl, libcyassl5.2.0.99a5b54a
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-internet
+Version: git-2026.327.26119-856e804-1
+Depends: libc, gl-sdk4-ui-core, gl-sdk4-cable
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-nft-bridge
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-nft-core
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libiwinfo-lua54
+Version: 2
+Depends: libc, libiwinfo20210430, liblua5.4-5.4
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libelf1
+Version: 0.180-1
+Depends: libc, zlib
+Provides: libelf, libelf11
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: amneziawg-tools
+Version: 3.1.20260812-3.1
+Depends: libc, kmod-amneziawg
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-wifidog-ng
+Version: 5.4.211+2.0.0-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-nf-nat, kmod-ipt-ipset
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-log
+Version: git-2024.360.32136-e57000a-1
+Depends: libc, liblua5.1.5
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-gl-sdk4-hw-check
+Version: 5.4.211+git-2025.189.32048-ad85675-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-gl-sdk4-hw-info
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: mod-pcm-svc
+Version: v0.18.0-1
+Depends: libc, amxrt, libamxc, libamxd, libamxp, libamxb, libamxo, libamxm, libamxj, libsahtrace
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-usb-ehci
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-usb-core
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-ovpnserver
+Version: git-2026.289.35377-2849023-1
+Depends: libc, gl-sdk4-ui-core, gl-sdk4-ovpn-server
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: luci-mod-status
+Version: git-22.089.70019-d4f0b06
+Depends: libc, luci-base, libiwinfo20210430, libiwinfo-lua
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1796280066
+
+Package: libgpg-error
+Version: 1.45-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: lua-cjson
+Version: 2.1.0-1
+Depends: libc, liblua5.1.5
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libxtables12
+Version: 1.8.7-1
+Depends: libc
+Provides: libxtables
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: fuse-utils
+Version: 2.9.9-1
+Depends: libc, libfuse
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1796280244
+
+Package: lua-cjson-lua5.4
+Version: 2.1.0-1
+Depends: libc, liblua5.4-5.4
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-ipt-raw6
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-ipt-core, kmod-ip6tables
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-crypto-sha512
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-crypto-hash
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1796280232
+
+Package: netify-proc-aggregator
+Version: 2026-10-01-1.2.10-1
+Depends: netifyd (= 2026-10-01-5.2.17-1), netify-plm (= 2026-10-01-1.2.4-3), libc, netifyd, netify-plm, libstdcpp6
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/netifyd/netify-proc-aggregator.json 0f868a7279bf703d3e8b0522251f24310932069169074e97f6175705b281aa23
+ /etc/netifyd/plugins.d/10-netify-proc-aggregator.conf 169e69a14228db5281047193049bf36554b10d296b7d6a0db49564a1eb83d0bb
+Installed-Time: 1796280184
+
+Package: gl-sdk4-ui-sms
+Version: git-2026.250.14716-286dd69-1
+Depends: libc, gl-sdk4-ui-core, gl-sdk4-cellular, smstools3
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-usb-net-rndis
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-usb-net, kmod-usb-net-cdc-ether
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libffmpeg-audio-dec
+Version: 6.1.2-2
+Depends: libc, libpthread, libpthread, zlib, libbz2-1.0
+Provides: libffmpeg
+Conflicts: libffmpeg-full
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: luasocket
+Version: 2019-04-21-733af884-1
+Depends: libc, lua
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: block-mount
+Version: 2022-06-02-93369be0-4
+Depends: libc, ubox, libubox20210516, libuci20130104, libblobmsg-json20210516, libjson-c5
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: prplmesh
+Version: 2026-03-26-84138e0f-63
+Depends: libc, libstdcpp6, libpthread, librt, libjson-c5, libopenssl1.1, libnl200, uci, ubus, ubox, ebtables, libamxb, libamxrt, mod-pcm-svc, pcm-manager, mod-amxb-ubus
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libvorbis
+Version: 1.3.7-1
+Depends: libc, libogg0
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-crypto-seqiv
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-crypto-aead, kmod-crypto-rng
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-fs-vfat
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-nls-base, kmod-nls-cp437, kmod-nls-iso8859-1, kmod-nls-utf8
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-contentprotection
+Version: git-2026.294.15574-3214e86-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-crypto-lib-chacha20poly1305
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-crypto-lib-chacha20, kmod-crypto-lib-poly1305
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-flowstatistics
+Version: git-2026.289.35377-2849023-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-wifi
+Version: git-2026.316.32746-d3be5b7-1
+Depends: libc, libiwinfo-lua, wireless-regdb, lua-cjson, libnl-tiny1, libiwinfo20210430
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-usb2
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-usb-ehci, kmod-usb-core
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-usb-serial-option
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-usb-serial, kmod-usb-serial-wwan
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-usb3
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-usb-core
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: lua-amx
+Version: v0.9.1-2
+Depends: libc, libamxc, libamxj, libamxp, libamxd, libamxb, libamxo, liblua5.4-5.4, libevent2-7
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: firewall
+Version: 2021-03-23-61db17ed-1.2
+Depends: libc, libubox20210516, libubus20251202, libuci20130104, libip4tc2, libip6tc2, libxtables12, kmod-ipt-core, kmod-ipt-conntrack, kmod-nf-conntrack6, kmod-ipt-nat
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/config/firewall 2d0802f4067ce426ed2b106344cd254c068307e6c2f7ba08ff7446cf9a3f67ca
+ /etc/firewall.user bd68324966481011f5e36570258ad97dd422655c16f3119d48325ed8459de510
+Installed-Time: 1795749269
+
+Package: kmod-fs-exfat
+Version: 5.4.211+5.19.1-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-nls-base
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-crypto-lib-poly1305
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-crypto-hash
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-cfg80211-intree
+Version: 5.4.211+TEST-33
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-dynamicdns
+Version: git-2026.224.13147-6c055a9-1
+Depends: libc, gl-sdk4-ui-core, gl-sdk4-ddns
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libxml2
+Version: 2.9.14-1
+Depends: libc, libpthread, zlib
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: comgt
+Version: 0.32-33
+Depends: libc, chat
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: luci-app-firewall
+Version: git-22.089.67741-3856d50
+Depends: libc, firewall
+Status: install user installed
+Architecture: all
+Installed-Time: 1796280065
+
+Package: gl-sdk4-fullconenat
+Version: git-2025.317.28192-e972afc-1
+Depends: libc, iptables-mod-fullconenat, kmod-ipt-fullconenat
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libusbmuxd
+Version: 2.0.2-1
+Depends: libc, libplist, libpthread, libxml2, zlib
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: mod-dmproxy
+Version: v1.6.1-1
+Depends: libc, libamxc, libamxp, libamxd, libamxo, libamxb, libsahtrace
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libamxrt
+Version: v0.8.0-1
+Depends: libc, libamxc, libamxj, libamxp, libamxd, libamxo, libamxb, libevent2-7, libcap-ng
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-advanced
+Version: git-2026.315.12580-4ec4c66-1
+Depends: libc, gl-sdk4-ui-core
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-nf-ipt
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-ipt-conntrack-extra
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-ipt-core, kmod-ipt-conntrack
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: iptables-mod-nfqueue
+Version: 1.8.7-1
+Depends: libc, iptables, kmod-nfnetlink-queue, kmod-ipt-nfqueue
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-wld
+Version: git-2026.322.14844-42fbe0f-1
+Depends: libc, mod-dmext, mod-dmproxy, mod-ba-cli, mod-amxb-usp, lua-amx, libamxc, libamxp, libamxd, libamxo, libamxb, lua-eco-log, lua-eco-socket, lua-eco-ubus, lua-eco-netlink, lua-eco-nl80211, lua-ffi-lua5.4, libiwinfo-lua54, libuci-lua54, ip-bridge
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: sqlite3-cli
+Version: 3330000-1
+Depends: libc, libsqlite3-0, libedit
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: mptun-core
+Version: 2024-01-04-52c8e708
+Depends: libc, ca-bundle, kmod-ipt-tproxy, bind-dig
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libmnl0
+Version: 1.0.4-2
+Depends: libc
+Provides: libmnl
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libblkid1
+Version: 2.36.1-2
+Depends: libc, libuuid1
+Provides: libblkid
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: liblz4-1
+Version: 1.9.3-1
+Depends: libc
+Provides: liblz4
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: jansson4
+Version: 2.13.1-2
+Depends: libc
+Provides: jansson
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-ovpn-dco-v2
+Version: 5.4.211+0.2.20241216-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-udptunnel4, kmod-udptunnel6, kmod-crypto-aead, kmod-crypto-gcm, kmod-crypto-chacha20poly1305
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libgnutls
+Version: 3.7.1-2
+Depends: libc, libnettle8, libgmp10, libatomic1
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-vpn-policy
+Version: git-2026.306.32059-5372004-1
+Depends: libc, libuci-lua, iptables-mod-extra, sudo, iptables-mod-conntrack-extra
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-nf-nat-sip
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-nf-conntrack-sip, kmod-nf-nat
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libsqlite3-0
+Version: 3330000-1
+Depends: libc, libpthread, zlib
+Provides: libsqlite3
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: ubi-utils
+Version: 2.1.2-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-ip6tables
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-nf-reject6, kmod-nf-ipt6, kmod-ipt-core
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-wgserver
+Version: git-2026.294.33447-0b25bc6-1
+Depends: libc, gl-sdk4-ui-core, gl-sdk4-wg-server
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: fwdd
+Version: 1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: odhcp6c
+Version: 2021-01-09-53f07e90-16
+Depends: libc, libubox20210516
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: fstools
+Version: 2022-06-02-93369be0-4
+Depends: libc, ubox, ubi-utils
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libdaemon
+Version: 0.14-5
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: uclient-fetch
+Version: 2021-05-14-6a6011df-1
+Depends: libc, libuclient20201210
+Provides: wget
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-udptunnel4
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-udptunnel6
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-process
+Version: git-2026.195.23917-af36e16-1
+Depends: libc, gl-sdk4-ui-core
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-nas-web
+Version: git-2026.286.15521-4097638-1
+Depends: libc, jansson4, gl-sdk4-uci, gl-sdk4-utils, libuci20130104, libcurl4, libpthread, libsqlite3-0, blkid, kmod-fs-ext4, kmod-fs-ntfs, kmod-fs-vfat, kmod-fs-exfat, ntfs-3g, ntfs-3g-utils, dosfstools, e2fsprogs
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-crypto-ghash
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-crypto-gf128, kmod-crypto-hash
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-ipt-extra
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-ipt-core
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: unzip
+Version: 6.0-8
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-admin-password
+Version: git-2026.231.39375-d9aa4ea-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-netnat
+Version: git-2026.264.09929-e2333ce-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: iptables-mod-ipopt
+Version: 1.8.7-1
+Depends: libc, iptables, kmod-ipt-ipopt
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-wireless
+Version: git-2026.320.05948-8e87666-1
+Depends: libc, gl-sdk4-ui-core, gl-sdk4-wifi
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: netify-sink-http
+Version: 2026-10-01-1.2.5-1
+Depends: netifyd (= 2026-10-01-5.2.17-1), libc, netifyd, libstdcpp6, libcurl4
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/netifyd/netify-sink-http.json 87c075bb77bca781096c6796b60546f0260e1fcea2d0836b87b6ce1f97f81377
+ /etc/netifyd/plugins.d/10-netify-sink-http.conf 8ced10feaabef9e6b5f9907cf308c17fa2571751353b5ca814b43c2c6cfd2aab
+Installed-Time: 1796280185
+
+Package: ethtool
+Version: 5.10-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: uci
+Version: 2021-04-14-4b3db117-5
+Depends: libc, libuci20130104
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: lua
+Version: 5.1.5-9
+Depends: libc, liblua5.1.5
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-lua-utils
+Version: git-2026.317.07168-a61adbc-1
+Depends: libc, libuci-lua, gl-sdk4-utils, lua-cjson, lua-cjson-lua5.4
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-fs-ext4
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-lib-crc16, kmod-crypto-hash, kmod-crypto-crc32c
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-mediatek_hnat
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-nf-conntrack
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libip4tc2
+Version: 1.8.7-1
+Depends: libc, libxtables12
+Provides: libip4tc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-wg-client
+Version: git-2026.323.11300-bdcc6c6-1
+Depends: libc, gl-sdk4-utils, gl-sdk4-uci, libuci20130104, gl-sdk4-log, jansson4, resolveip, curl, ca-bundle, ca-certificates, ip-full, openssl-util, unzip, wireguard-tools, lua, libubox-lua, libuci-lua, libubus-lua, gl-oui-rpc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/config/wireguard 432c49728bb57e45efc4da617076743135990cf028b6861323a52462fc906572
+ /etc/config/expressvpn 2bc8cdebbdf2654da22cd7f2a2bd469744a259b0345016cec0e18e7339e7d5df
+Installed-Time: 1795749269
+
+Package: dbus
+Version: 1.13.12-1
+Depends: libc, libexpat, libdbus
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: flock
+Version: 2.36.1-2
+Depends: libc, librt
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: dropbear
+Version: 2024.86-1
+Depends: libc, zlib
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/config/dropbear 40976e6fb2699a0968b3f12d0794de7f191fb161472efe028d06257f8ac07091
+Installed-Time: 1795749269
+
+Package: kmod-crypto-kpp
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: tailscale
+Version: 1.92.5-1
+Depends: libc, ca-bundle, kmod-tun
+Provides: tailscaled
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: lua-eco-log
+Version: 4.1.10-2
+Depends: libc, lua-eco
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: chrony-nts
+Version: 4.1-2
+Depends: libc, libcap, libpthread, libgnutls, ca-bundle
+Provides: nts
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/chrony/chrony.conf 73291eb1b360bddbec4ce843fd1349301f7c9b7cf53ecbdcab4b17e70ca4be88
+ /etc/config/chrony 48ac4e83939fa8e02a5303e423d5434221f90dbdabd7a7b3058218a607162f85
+Installed-Time: 1795749269
+
+Package: curl
+Version: 7.83.1-1
+Depends: libc, libcurl
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-conninfra
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-hwmon-core
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-nls-utf8
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-nls-base
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-usb-serial-wwan
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-usb-serial
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libnftnl11
+Version: 1.1.8-2
+Depends: libc, libmnl0
+Provides: libnftnl
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-goodpas
+Version: git-2026.324.07562-bfed066-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libgmp10
+Version: 6.2.1-1
+Depends: libc
+Provides: libgmp
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: zoneinfo-core
+Version: 2025b-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: luci-compat
+Version: git-22.046.85744-f08a0f6
+Depends: libc, luci-base
+Status: install user installed
+Architecture: all
+Installed-Time: 1796280065
+
+Package: gl-sdk4-ui-sqm
+Version: git-2026.302.26225-59f3ab5-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-nls-cp437
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-nls-base
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: nginx-ssl
+Version: 1.26.1-1
+Depends: libc, libpcre, liblua5.1.5, libpthread, libubus20251202, libblobmsg-json20210516, libjson-c5, libopenssl1.1
+Provides: nginx
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: rpcd-mod-file
+Version: 2022-02-19-8d26a1ba-1
+Depends: libc, libubus20251202, libubox20210516, rpcd
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libubus20251202
+Version: 2025-12-02-3cc98db1-2
+Depends: libc, libubox20210516
+Provides: libubus
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: mtd
+Version: 26
+Depends: libc, libubox20210516
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-overview
+Version: git-2026.308.27056-f28296b-1
+Depends: libc, gl-sdk4-ui-core
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: odhcpd-ipv6only
+Version: 2021-07-18-bc9d317f-7
+Depends: libc, libubox20210516, libuci20130104, libubus20251202, libnl-tiny1
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-system
+Version: git-2026.316.32294-09fbff8-1
+Depends: libc, libiwinfo-lua, libuci-lua, kmod-gl-sdk4-kmwan, gl-sdk4-lua-utils
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-nasview
+Version: git-2026.263.15297-9bb0697-1
+Depends: libc, gl-sdk4-ui-core
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: lua-eco-sha256
+Version: 4.1.10-2
+Depends: libc, lua-eco
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: coreutils-timeout
+Version: 8.32-6
+Depends: libc, coreutils, librt
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-speedtest
+Version: git-2026.244.43459-3f54d28-1
+Depends: libc, libcurl4, libpthread, gl-oui-rpc, gl-sdk4-uci, gl-sdk4-utils, jansson4
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libblobmsg-json20210516
+Version: 2021-05-16-b14c4688-2
+Depends: libc, libjson-c5, libubox20210516
+Provides: libblobmsg-json
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: smstools3
+Version: 3.1.21-2
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libnetfilter-cthelper0
+Version: 1.0.0-2
+Depends: libc, libmnl0
+Provides: libnetfilter-cthelper
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: samba4-server
+Version: 4.18.8-1
+Depends: libc, samba4-libs
+Conflicts: samba36-server
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/config/samba4 874cfeaa5b2a5d739121fc630e5ae4fb5826a50e96fb17a542776ae72d80c486
+ /etc/samba/smb.conf.template ef9d3b7541d8f8acf3c3068a8cdb20bcc4d5cdaa14bb0dcb46188b7feca3e276
+Installed-Time: 1795749269
+
+Package: rclone
+Version: 1.59.1-1
+Depends: libc, ca-bundle, fuse-utils
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1796280252
+
+Package: gl-sdk4-uci
+Version: git-2025.042.27505-7e5f319-1
+Depends: libc, libuci20130104
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libiwinfo-data
+Version: 2022-04-26-dc6847eb-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ddns
+Version: git-2026.237.35408-fc3c811-1
+Depends: libc, jansson4, gl-sdk4-uci, gl-sdk4-log, gl-sdk4-utils
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: usb-modeswitch
+Version: 2017-12-19-f40f84c2-2
+Depends: libc, libubox20210516, libblobmsg-json20210516, libusb-1.0-0
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libuci-lua54
+Version: 2
+Depends: libc, libuci20130104, liblua5.4-5.4
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: rpcd-mod-luci
+Version: 20210614
+Depends: libc, rpcd, libubox20210516, libubus20251202, libnl-tiny1
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1796280065
+
+Package: regs
+Version: 1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-portal
+Version: git-2026.224.24025-56d84ff-1
+Depends: libc, kmod-wifidog-ng
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-home
+Version: git-2026.316.14950-57185e7-1
+Depends: libc, gl-sdk4-ui-core
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-arp-scan
+Version: 1.0.1-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-crypto-ccm
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-crypto-ctr, kmod-crypto-aead
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-gl-sdk4-kmwan
+Version: 5.4.211+git-2026.306.28080-a4a3f34-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-nf-conntrack, kmod-nf-nat
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/config/kmwan d68d7711eb8eada19cfc7464711638023af8b696322506f38273d208f82becc3
+Installed-Time: 1795749269
+
+Package: gl-sdk4-edgerouter
+Version: git-2026.261.22865-468de72-1
+Depends: libc, dhcpdiscover
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: sudo
+Version: 1.9.5p2-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/sudoers 6de95f7f32890d007e8eb30a2f6d9f3a24fd306067f2748028a480852e54de2d
+Installed-Time: 1795749269
+
+Package: kmod-ipt-conntrack-label
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-ipt-core, kmod-ipt-conntrack
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: urandom-seed
+Version: 3
+Depends: libc, getrandom
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: ipset
+Version: 7.6-1
+Depends: libc, kmod-ipt-ipset, libmnl0, libipset13
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: usbmuxd
+Version: 1.1.1-1
+Depends: libc, librt, libusb-1.0-0, libusbmuxd, libopenssl1.1, libimobiledevice
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: luci-proto-ppp
+Version: git-21.163.64918-6c6559a
+Depends: libc
+Status: install user installed
+Architecture: all
+Installed-Time: 1796280067
+
+Package: libffi
+Version: 3.3-2
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: ated_ext
+Version: 2
+Depends: libc, libblkid1, libnl-tiny1
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libcomerr0
+Version: 1.45.6-2
+Depends: libc, libuuid1
+Provides: libcomerr
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: luci-mod-admin-full
+Version: git-19.253.48496-3f93650
+Depends: libc, luci-base, luci-mod-status, luci-mod-system, luci-mod-network
+Status: install user installed
+Architecture: all
+Installed-Time: 1796280066
+
+Package: ppp
+Version: 2.4.8.git-2020-10-03-3
+Depends: libc, kmod-ppp
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/ppp/chap-secrets 6981fa176a79f8c12be5826c421b16253a616747018ba7e76752a9d36d1d51d4
+ /etc/ppp/filter 579583b318e0cff706ffc134620b42d3fbce8fc31aeb0ad7eea1cc859868e902
+ /etc/ppp/options 01f7358a5528be037dde329a2ecfb7a63382aababf21d4f5bc085f5acef95133
+Installed-Time: 1795749269
+
+Package: luci-base
+Version: git-22.245.77575-63bfee6
+Depends: libc, lua, luci-lib-nixio, luci-lib-ip, rpcd, libubus-lua, luci-lib-jsonc, liblucihttp-lua, luci-lib-base, rpcd-mod-file, rpcd-mod-luci, cgi-io
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/luci-uploads/.placeholder e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+ /etc/config/luci 60078f7c02ed91d23092c9b75cb9ea5c8ee39f7727def813c8201f8e48a296f4
+ /etc/config/ucitrack f51366117a6456038cfa0d753ff7fe8a9fb5636f561b7bef8718939c6f9a3566
+Installed-Time: 1796280065
+
+Package: libnettle8
+Version: 3.6-1
+Depends: libc, libgmp10
+Provides: libnettle
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-mesh
+Version: git-2026.327.30168-7d4c1ed-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-leds-gpio
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: morse_cli
+Version: 2.1.0-1
+Depends: libc, libnl-core200, libnl-genl200, libpthread
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: luci-i18n-firewall-en
+Version: git-22.240.58472-bdaec14
+Depends: libc, luci-app-firewall
+Status: install user installed
+Architecture: all
+Installed-Time: 1796280066
+
+Package: gl-sdk4-switch-button
+Version: git-2026.316.29843-0627bf3-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-gpio-button-hotplug
+Version: 5.4.211-3
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: rtty-openssl
+Version: 9.1.0-1
+Depends: libc, libev, libinih, libopenssl1.1
+Provides: rtty
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/config/rtty ea3e213c076e5d283fb0510b5e80c3fe3cabf5de12449825bf9c2e470bcd38d0
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-edgerouter
+Version: git-2026.195.27656-3bbb047-1
+Depends: libc, gl-sdk4-ui-core, gl-sdk4-edgerouter
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: logd
+Version: 2020-10-25-9ef88681-2
+Depends: libc, libubox20210516, libubus20251202, libblobmsg-json20210516
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-mt_wifi
+Version: 5.4.211+TEST-33
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), wifi-profile, kmod-cfg80211-intree, iw, kmod-conninfra, kmod-mediatek_hnat, kmod-warp
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-shortcut-fe-cm
+Version: 5.4.211-3
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-ipt-conntrack, kmod-shortcut-fe
+Conflicts: kmod-shortcut-fe-drv
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-guest
+Version: git-2026.246.26105-10c8aec-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: samba4-libs
+Version: 4.18.8-1
+Depends: libc, libtirpc, libreadline8, libpopt0, libcap, zlib, libgnutls, libtasn1, libuuid1, libopenssl1.1, libpthread, liburing, attr, libavahi-client
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libreadline8
+Version: 8.1-1
+Depends: libc, libncursesw6
+Provides: libreadline
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: ip-bridge
+Version: 6.3.0-1
+Depends: libc, libnl-tiny1
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-usb-net
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-mii, kmod-usb-core
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-cellular
+Version: git-2026.315.14763-ef81d75-1
+Depends: libc, jansson4, gl-sdk4-uci, gl-sdk4-utils, gl-sdk4-timer, comgt, comgt-ncm, chat, uqmi, usb-modeswitch, kmod-usb-acm, kmod-usb-net-huawei-cdc-ncm, kmod-usb-serial, kmod-usb-serial-option, kmod-usb-serial-wwan, kmod-usb-net-cdc-ether, kmod-usb-net-qmi-wwan, gl-sdk4-log, gl-oui-rpc, libubox20210516, libubus20251202, libcurl4, smstools3
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: mod-amxb-usp
+Version: v5.10.0-2
+Depends: libc, libamxc, libamxp, libamxd, libamxb, libamxo, libimtp, libusp, libuspi
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: librt
+Version: 1.1.24-3
+Depends: libpthread
+Status: install hold installed
+Essential: yes
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-ethernet-port
+Version: git-2026.259.13943-7891666-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-firewallview
+Version: git-2026.195.27656-3bbb047-1
+Depends: libc, gl-sdk4-ui-core, gl-sdk4-firewall
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-wireguard
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-crypto-lib-chacha20poly1305, kmod-crypto-lib-curve25519, kmod-udptunnel4, kmod-udptunnel6
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: iptables-mod-tproxy
+Version: 1.8.7-1
+Depends: libc, iptables, kmod-ipt-tproxy
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: wireguard-tools
+Version: 1.0.20210223-2
+Depends: libc, kmod-wireguard
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libopenssl1.1
+Version: 1.1.1q-1
+Depends: libc
+Provides: libopenssl
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-usb-serial
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-usb-core
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: bind-libs
+Version: 9.18.1-1
+Depends: libc, libopenssl1.1, zlib, libpthread, libatomic1, libuv1, libnghttp2-14
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-usb-net-cdc-ncm
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-usb-net
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: dnscrypt-proxy2
+Version: 2.1.5-1
+Depends: libc, ca-bundle
+Conflicts: dnscrypt-proxy
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/dnscrypt-proxy2/dnscrypt-proxy.toml 52cb974c29ecda411cfc55b0cb2ee139cabbd9dccbc39b19b49c99b4cc639fb6
+Installed-Time: 1795749269
+
+Package: swap-utils
+Version: 2.36.1-2
+Depends: libc, librt, libblkid1
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1796280236
+
+Package: kmod-amneziawg
+Version: 5.4.211+0-4569c4c-3.1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-udptunnel4, kmod-udptunnel6, kmod-crypto-lib-chacha20poly1305, kmod-crypto-lib-curve25519
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-tailscaleview
+Version: git-2026.286.07712-1634f4d-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libamxa
+Version: v0.12.1-1
+Depends: libc, libamxc, libamxj, libamxd, libamxb
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libamxb
+Version: v4.17.0-1
+Depends: libc, libamxc, libamxp, libamxd, uriparser
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-oui-rpc
+Version: git-2026.324.09044-5692f19-1
+Depends: libc, libuci-lua, jansson4, lsqlite3, libiwinfo-lua, libubus-lua, luabitop, openssl-util, gl-sdk4-log, lua-cjson, fcgi, nginx-ssl, lua-eco-socket, lua-eco-ubus, libuci-lua54, lsqlite3-lua5.4, lua-eco-md5, lua-cjson-lua5.4, lua-eco-http, gl-sdk4-utils, lua-eco-sha256, lua-eco-termios, lua-eco-dns
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/config/oui-httpd af9d84736c63423924bf789a1990d22146702455ce93790f26804fbae8415d6f
+ /etc/nginx/conf.d/gl.conf 7b0b16d5908b987a6fe5b9e0d11a9d1ae11478dad1d21fde162a5107b6f41706
+Installed-Time: 1795749269
+
+Package: libamxc
+Version: v2.7.1-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libipset13
+Version: 7.6-1
+Depends: libc, kmod-ipt-ipset, libmnl0
+Provides: libipset
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: luci-proto-ipv6
+Version: git-21.148.49484-14511e5
+Depends: libc
+Status: install user installed
+Architecture: all
+Installed-Time: 1796280067
+
+Package: gl-sdk4-carrier-monitor
+Version: git-2026.208.14269-68676d7-1
+Depends: libc, libnl-tiny1
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libamxd
+Version: v6.11.1-1
+Depends: libc, libamxc, libamxp
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libamxj
+Version: v1.2.1-1
+Depends: libc, libamxc, yajl
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libimobiledevice
+Version: 1.3.0-2
+Depends: libc, libplist, libusbmuxd, libopenssl1.1
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libamxm
+Version: v0.1.1-1
+Depends: libc, libamxc, libamxp
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libminiupnpc
+Version: 2.2.1-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libamxo
+Version: v5.7.1-1
+Depends: libc, libamxc, libamxp, libamxd, libamxs
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libamxp
+Version: v2.10.0-1
+Depends: libc, libamxc, libcap-ng
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-tethering
+Version: git-2026.317.31826-39c703e-1
+Depends: libc, kmod-usb-net-ipheth, usbmuxd, kmod-usb-net-rndis
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-dnsview
+Version: git-2026.320.05948-8e87666-1
+Depends: libc, gl-sdk4-ui-core, gl-sdk4-dns
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: mod-dmext
+Version: v0.15.1-1
+Depends: libc, libamxc, libamxd, libamxb
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libip6tc2
+Version: 1.8.7-1
+Depends: libc, libxtables12
+Provides: libip6tc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libamxs
+Version: v0.9.0-1
+Depends: libc, libamxc, libamxp, libamxb, libamxd
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-crypto-ecb
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-crypto-manager
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1796280230
+
+Package: kmod-gl-sdk4-fan
+Version: 5.4.211+git-2025.020.35137-beb76bd-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-hwmon-pwmfan, libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libamxt
+Version: v1.2.0-1
+Depends: libc, libamxc, libamxp
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: iptables
+Version: 1.8.7-1
+Depends: libc, kmod-ipt-core, libip4tc2, libip6tc2, libxtables12
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: openwrt-keyring
+Version: 2021-02-20-49283916-2
+Depends: libc
+Provides: lede-keyring
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: mod-ba-cli
+Version: v0.17.0-1
+Depends: libc, libamxc, libamxt, libamxm, libamxp, libamxd, libamxb, libamxa, libamxo, amx-cli
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-qos
+Version: git-2026.198.11368-389a1d6-1
+Depends: libc, gl-sdk4-utils, tc, kmod-sched-core, kmod-ifb
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: openvpn-openssl
+Version: 2.6.12-1
+Depends: libc, kmod-tun, libcap-ng, liblzo2, liblz4-1, libnl-genl200, kmod-ovpn-dco-v2, libopenssl1.1
+Provides: openvpn, openvpn-crypto
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/config/openvpn 069584bd1b77d5841df8698411d7ede62bf26bf3727a6a2ad4ab4296d23844da
+ /etc/openvpn.user 74d30bb379f0bd977919821284c85e776b1da4f28141dee0083d1d6e5a28072a
+Installed-Time: 1795749269
+
+Package: libuspi
+Version: v1.4.0-1
+Depends: libc, libamxc, libamxp, libamxd, libamxb, libsahtrace, libusp, libimtp
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-gl-sdk4-dns-mark
+Version: 5.4.211+git-2026.307.12370-d97ed4a-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libnl-core200
+Version: 3.5.0-1
+Depends: libc, libpthread
+Provides: libnl-core
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-fs-ntfs
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-nls-base
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-nf-conntrack-netlink
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-nfnetlink, kmod-ipt-conntrack
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: ntfs-3g
+Version: 2022.10.3-1
+Depends: libc, kmod-fuse, libpthread
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-crypto-des
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1796280232
+
+Package: libext2fs2
+Version: 1.45.6-2
+Depends: libc, libuuid1, libblkid1, libss2, libcomerr0
+Provides: libext2fs
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libubox20210516
+Version: 2021-05-16-b14c4688-2
+Depends: libc
+Provides: libubox
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: sqm-scripts
+Version: 1.5.1-1
+Depends: libc, tc, kmod-sched-core, kmod-ifb, iptables, iptables-mod-ipopt, iptables-mod-conntrack-extra, kmod-sched-cake
+Status: install user installed
+Architecture: all
+Conffiles:
+ /etc/config/sqm e250c66bc56921b788e1db345897e1fc57cbff588ad368a7f3afc327489d5d49
+ /etc/sqm/sqm.conf 6b407d6a3659d446efe339d491d6d8ca4edeb16dff7748f409ca740581164216
+Installed-Time: 1795749269
+
+Package: kmod-fuse
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: lua-eco-ip
+Version: 4.1.10-2
+Depends: libc, lua-eco, lua-eco-netlink
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: lua-eco-hmac
+Version: 4.1.10-2
+Depends: libc, lua-eco
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-nf-nathelper-extra
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-nf-nat, kmod-lib-textsearch, kmod-ipt-raw, kmod-asn1-decoder, kmod-nf-nat-sip
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-adguardhome
+Version: git-2026.330.26479-e0bff94-1
+Depends: libc, gl-sdk4-ui-core, gl-sdk4-adguardhome
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: jshn
+Version: 2021-05-16-b14c4688-2
+Depends: libc, libjson-c5, libubox20210516, libblobmsg-json20210516
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-mpifd
+Version: git-2026.327.82538-323f6aa-1
+Depends: libc, lua-eco-log, lua-eco-ubus, lua-eco-netlink, lua-eco-socket, lua-cjson-lua5.4, tunspeed, kmod-nft-queue, iptables-mod-nfqueue, coreutils-timeout, curl
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: vsftpd-tls
+Version: 3.0.3-3
+Depends: libc, libopenssl1.1
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/vsftpd.conf dac7bbd200e5282e2f76057c9778e3695499e22b54752c12d8a210beda71cb7d
+Installed-Time: 1795749269
+
+Package: kmod-ipt-core
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-nf-reject, kmod-nf-ipt
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: e2fsprogs
+Version: 1.45.6-2
+Depends: libc, libuuid1, libext2fs2
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/e2fsck.conf dece11e2b15f487d7d2bf9f96abe2eaaf9cd33f02d7b9725b9116023d7786cac
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-bridge
+Version: git-2026.289.35377-2849023-1
+Depends: libc, gl-sdk4-ui-core, gl-sdk4-netmode
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-mptcp
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-torview
+Version: git-2026.246.07763-11ff13e-1
+Depends: libc, gl-sdk4-ui-core, gl-sdk4-tor
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-usb-acm
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-usb-core
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libuspprotobuf
+Version: v0.5.3-1
+Depends: libc, libprotobuf-c
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-usb-net-ipheth
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-usb-net
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-plugins
+Version: git-2026.314.10234-57f9475-1
+Depends: libc, jansson4, gl-sdk4-uci, gl-sdk4-log, gl-sdk4-utils, libsqlite3-0, gl-oui-rpc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: ca-certificates
+Version: 20260816-2
+Depends: libc
+Provides: ca-certs
+Status: install user installed
+Architecture: all
+Installed-Time: 1795749269
+
+Package: lua-eco-netlink
+Version: 4.1.10-2
+Depends: libc, lua-eco, lua-eco-socket
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-ppp
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-lib-crc-ccitt, kmod-slhc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: lua-ffi-lua5.4
+Version: 1.3.0-1
+Depends: libc, libffi, liblua5.4-5.4
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-upgrade
+Version: git-2026.316.43523-2410bdb-1
+Depends: libc, gl-sdk4-uci, gl-sdk4-utils, coreutils, coreutils-timeout, lua
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libopenssl-conf
+Version: 1.1.1q-1
+Depends: libc, libopenssl1.1
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/ssl/openssl.cnf 58e084d4ae684846199e34a6e427ee75bdbf60ecb44311011906784b652a4e75
+Installed-Time: 1795749269
+
+Package: gl-sdk4-netmode
+Version: git-2026.260.10629-fae6735-1
+Depends: libc, lua-cjson, relayd
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libncurses6
+Version: 6.2-3
+Depends: libc, terminfo
+Provides: libncursesw, libncurses, libncursesw6
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-plugins
+Version: git-2026.173.36963-841fb2b-1
+Depends: libc, gl-sdk4-ui-core, gl-sdk4-plugins
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-vlan-subnet
+Version: git-2026.322.27311-ab25284-1
+Depends: libc, gl-sdk4-lua-utils, gl-sdk4-firewall, gl-sdk4-cable, lua
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: lua-eco-termios
+Version: 4.1.10-2
+Depends: libc, lua-eco
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libjpeg-turbo
+Version: 2.0.6-1
+Depends: libc
+Provides: libjpeg
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: samba4-utils
+Version: 4.18.8-1
+Depends: libc, samba4-libs
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-upgrade
+Version: git-2026.258.31485-601e952-1
+Depends: libc, gl-sdk4-ui-core, gl-sdk4-upgrade
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-ipt-ipset
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-ipt-core, kmod-nfnetlink
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-account
+Version: git-2026.263.15297-9bb0697-1
+Depends: libc, gl-sdk4-ui-core
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: hostapd_s1g
+Version: 2.1.0-2
+Depends: libc, libnl-tiny1, libwolfssl5.2.0.99a5b54a
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: aw-s2s
+Version: git-2026.323.28642-e978aa3-1
+Depends: libc, nftables, kmod-nft-bridge
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-multiwan
+Version: git-2026.231.39375-d9aa4ea-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-crypto-null
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-crypto-hash
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libunwind8
+Version: 1.5.0-1
+Depends: libc, zlib
+Provides: libunwind
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: netify-plm
+Version: 2026-10-01-1.2.4-3
+Depends: netifyd (= 2026-10-01-5.2.17-1), libc, netifyd, libstdcpp6, libopenssl1.1
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1796280184
+
+Package: gl-sdk4-wg-server
+Version: git-2026.313.24288-229556e-1
+Depends: libc, jansson4, gl-sdk4-utils, gl-sdk4-uci, gl-sdk4-log, resolveip, flock, curl, ca-bundle, ca-certificates, ip-full, wireguard-tools, gl-oui-rpc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/config/wireguard_server 0997b1612529eb280f348ff71de0596c640ed75155fc9fae00e8a3eeb7d114e5
+Installed-Time: 1795749269
+
+Package: netify-proc-core
+Version: 2026-10-01-1.2.5-1
+Depends: netifyd (= 2026-10-01-5.2.17-1), libc, netifyd, libstdcpp6
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/netifyd/netify-proc-core.json fb72f88a459a9e9e2cb74615389f7c71adfc0073cdac806dce641f57333fc6bd
+ /etc/netifyd/plugins.d/10-netify-proc-core.conf 64aa1cf2b8946e4fe9a14cf314adbf99b3478f27116eeff80aab1369ac0eac5c
+Installed-Time: 1796280185
+
+Package: gl-sdk4-ui-secure-scan
+Version: git-2026.260.35028-9ab2aa4-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libpcap1
+Version: 1.9.1-3.1
+Depends: libc
+Provides: libpcap
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: minidlna
+Version: 1.3.3-1
+Depends: libc, libpthread, libexif, libjpeg, libsqlite3-0, libffmpeg, libid3tag, libflac, libvorbis
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/config/minidlna 5945ac3ce12ff81417a6ed1dfdecbda807feafe510a775844066e6da220c71c9
+Installed-Time: 1795749269
+
+Package: libiwinfo20210430
+Version: 2022-04-26-dc6847eb-1
+Depends: libc, libnl-tiny1, libuci20130104, libubus20251202, libiwinfo-data
+Provides: libiwinfo
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libss2
+Version: 1.45.6-2
+Depends: libc, libcomerr0
+Provides: libss
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk5-mesh
+Version: git-2026.322.14844-42fbe0f-1
+Depends: libc, libuci-lua, lua-eco-ubus, lua-eco-http, lua-eco-ip, libuci-lua54, libiwinfo-lua54, lua-ffi-lua5.4, lua-eco-netlink, libexpat, prplmesh, gl-wld, gl-sdk4-ui-mesh, lua-eco-nl80211, lua-eco-hmac, lua-eco-sha256, kmod-nft-bridge
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-loop
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: lua-eco-http
+Version: 4.1.10-2
+Depends: libc, lua-eco, lua-eco-dns, lua-eco-ssl, lua-eco-base64, lua-eco-log
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libjson-c5
+Version: 0.15-2
+Depends: libc
+Provides: libjson-c
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: uhttpd
+Version: 2021-03-21-15346de8-2
+Depends: libc, libubox20210516, libblobmsg-json20210516, libjson-script20210516, libjson-c5
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/config/uhttpd 34b88c64a0434b70a0b9308a2049571cb2f1a72c9e11f1b588db619a84f8d8bd
+Installed-Time: 1795749269
+
+Package: gl-sdk4-cable
+Version: git-2026.314.09408-6c8329b-1
+Depends: libc, gl-sdk4-lua-utils
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-welcome
+Version: git-2026.313.06800-16e57d3-1
+Depends: libc, gl-sdk4-ui-core
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-nf-conntrack
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: uqmi
+Version: 2020-11-22-0a19b5b7-3
+Depends: libc, libubox20210516, libblobmsg-json20210516, kmod-usb-net, kmod-usb-net-qmi-wwan, wwan
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libcurl4
+Version: 7.83.1-1
+Depends: libc, libopenssl1.1, ca-bundle
+Provides: libcurl
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: mod-amxb-ubus
+Version: v3.11.0-1
+Depends: libc, libamxc, libamxb, libamxd, libubus20251202
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: iptables-mod-conntrack-extra
+Version: 1.8.7-1
+Depends: libc, iptables, kmod-ipt-conntrack-extra, kmod-ipt-raw
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-btnsettings
+Version: git-2026.308.26952-7dd3884-1
+Depends: libc, gl-sdk4-ui-core, gl-sdk4-switch-button
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: usign
+Version: 2020-05-23-f1f65026-1
+Depends: libc, libubox20210516
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-login
+Version: git-2026.308.25060-d40808d-1
+Depends: libc, gl-sdk4-ui-core
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: tc-tiny
+Version: 6.3.0-1
+Depends: libc, kmod-sched-core
+Provides: tc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: ip6tables
+Version: 1.8.7-1
+Depends: libc, kmod-ip6tables, iptables
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-nas-exfat
+Version: 1.6-1
+Depends: libc, libpthread
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: liblua5.1.5
+Version: 5.1.5-9
+Depends: libc
+Provides: liblua
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: morse-firmware
+Version: 2.1.0-1
+Depends: libc
+Status: install user installed
+Architecture: all
+Installed-Time: 1795749269
+
+Package: zlib
+Version: 1.2.11-6
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: tor
+Version: 0.4.9.15-1
+Depends: libc, libevent2-7, libopenssl1.1, libpthread, librt, zlib, libcap
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/tor/torrc 92cf72457043c09bd56059bb54599ee9db2c25886e518acc1e182d68dcf8afec
+Installed-Time: 1795749269
+
+Package: kmod-arptables
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-ipt-core
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-timezone
+Version: git-2026.224.13147-6c055a9-1
+Depends: libc, gl-sdk4-ui-core
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: lua-eco-socket
+Version: 4.1.10-2
+Depends: libc, lua-eco
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-nf-ipt6
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-nf-ipt
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-crypto-gcm
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-crypto-ctr, kmod-crypto-ghash, kmod-crypto-null
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: conntrack
+Version: 1.4.6-3
+Depends: libc, libnetfilter-conntrack3, libnetfilter-cttimeout1, libnetfilter-cthelper0, libnetfilter-queue1
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-vpn-client
+Version: git-2026.322.06260-ed99938-1
+Depends: libc, kmod-gl-sdk4-dns-mark, lua, libuci-lua, kmod-veth, gl-sdk4-utils, flock
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libubox-lua
+Version: 2021-05-16-b14c4688-2
+Depends: libc, libubox20210516, liblua5.1.5
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: luci-lib-nixio
+Version: git-20.234.06894-c4a4e43
+Depends: libc, liblua5.1.5
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1796280065
+
+Package: comgt-ncm
+Version: 0.32-33
+Depends: libc, comgt, wwan, kmod-usb-serial-option, kmod-usb-net-huawei-cdc-ncm
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-dns
+Version: git-2026.258.09390-8941d49-1
+Depends: libc, dnscrypt-proxy2, dnsproxy
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-atp
+Version: 1.0.0-1
+Depends: libc, kmod-gl-sdk4-kmwan, libuci20130104
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: ca-bundle
+Version: 20260816-2
+Depends: libc
+Provides: ca-certs, ca-certificates-any
+Status: install user installed
+Architecture: all
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-logview
+Version: git-2026.315.12580-4ec4c66-1
+Depends: libc, gl-sdk4-ui-core, gl-sdk4-logread
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: luci-i18n-base-zh-cn
+Version: git-22.240.58472-bdaec14
+Depends: libc, luci-base
+Status: install user installed
+Architecture: all
+Installed-Time: 1796280066
+
+Package: kmod-zram
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-lib-lzo
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1796280234
+
+Package: liblucihttp-lua
+Version: 2021-06-11-3dc89af4-1
+Depends: libc, liblucihttp0, liblua5.1.5
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1796280065
+
+Package: libuclient20201210
+Version: 2021-05-14-6a6011df-1
+Depends: libc, libubox20210516
+Provides: libuclient
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: fping
+Version: 5.0-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: tor-geoip
+Version: 0.4.9.15-1
+Depends: libc, tor
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-zerotier
+Version: git-2026.023.15346-855450a-1
+Depends: libc, zerotier, libuci-lua
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-nls-iso8859-1
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-nls-base
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-crypto-cmac
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-crypto-hash
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-mtfwd
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: luci-lib-jsonc
+Version: git-22.097.61937-bc85ba5
+Depends: libc, liblua5.1.5, libjson-c5
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1796280065
+
+Package: gl-sdk4-s2s
+Version: git-2026.236.06300-6d49789-1
+Depends: libc, jansson4, gl-sdk4-uci, gl-sdk4-utils, wireguard-tools, gl-oui-rpc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: bind-dig
+Version: 9.18.1-1
+Depends: libc, bind-libs
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-ipt-ipopt
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-ipt-core
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: netify-sink-log
+Version: 2026-10-01-1.2.3-1
+Depends: netifyd (= 2026-10-01-5.2.17-1), libc, netifyd, libstdcpp6
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/netifyd/netify-sink-log.json 931caffeedf2a83599e19eb183f06143d04fdf154190ff071aed04ff32d216b5
+ /etc/netifyd/plugins.d/10-netify-sink-log.conf aed2065463ecb54cc1c279929b13e8142276b7d2416c23d2c667a0b5fc2c908d
+Installed-Time: 1796280186
+
+Package: libsahtrace
+Version: v1.15.0-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-sip_alg
+Version: git-2025.219.32438-913177f-1
+Depends: libc, kmod-nf-nathelper-extra
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: pppoe-discovery
+Version: 2.4.8.git-2020-10-03-3
+Depends: libc, ppp-mod-pppoe
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-vpndashboard
+Version: git-2026.321.05748-c41eaea-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-shortcut-fe
+Version: 5.4.211-3
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-nf-conntrack, kmod-gl-sdk4-tertf
+Provides: shortcut-fe
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-crypto-rng
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-crypto-hash, kmod-crypto-hmac, kmod-crypto-sha256
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: luci
+Version: git-20.074.84698-ead5e81
+Depends: libc, uhttpd, uhttpd-mod-ubus, luci-mod-admin-full, luci-theme-bootstrap, luci-app-firewall, luci-app-opkg, luci-proto-ppp, libiwinfo-lua, luci-proto-ipv6, rpcd-mod-rrdns
+Status: install user installed
+Architecture: all
+Installed-Time: 1796280067
+
+Package: gl-sdk4-ui-vpn-client
+Version: git-2026.322.22984-e0ac1fb-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-nf-conntrack6
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-nf-conntrack
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ovpn-client
+Version: git-2026.315.31365-4bc38c7-1
+Depends: libc, gl-sdk4-utils, gl-sdk4-uci, gl-sdk4-log, jansson4, gl-oui-rpc, openvpn-openssl, openssl-util, resolveip, unzip
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libid3tag
+Version: 0.16.3-1
+Depends: libc, zlib
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-sqm
+Version: git-2026.263.04725-9a6644f-1
+Depends: libc, gl-sdk4-utils, tc, kmod-sched-core, kmod-ifb, fping, kmod-sched-cake, bash
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libgcc1
+Version: 8.4.0-3
+Provides: libgcc
+Status: install hold installed
+Essential: yes
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: miniupnpd-iptables
+Version: 2.3.9-3
+Depends: libc, libcap-ng, libmnl0, libuuid1, ip6tables, libip6tc2, iptables, libip4tc2, libnetfilter-conntrack3
+Provides: miniupnpd
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/config/upnpd 55ee6eaef8a6f5769599173bef3550da528e1c09118ea611b1d528b5ef85b7dc
+Installed-Time: 1795749269
+
+Package: gl-sdk4-tor
+Version: git-2026.216.29661-517d3c3-1
+Depends: libc, tor, tor-geoip, libuci-lua
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-usb-uhci
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-usb-core
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libstdcpp6
+Version: 8.4.0-3
+Provides: libstdcpp
+Status: install hold installed
+Essential: yes
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-webdav
+Version: git-2026.314.14163-9bdb6a1
+Depends: libc, libpthread, libopenssl1.1, libsqlite3-0
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-dpi
+Version: 1.1.0-git-2026.307.31543-89a55d1
+Depends: libc, gl-sdk4-utils, tc, kmod-sched-core, kmod-ifb, kmod-dpi
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/netifyd/app-metadata.json b62feb8fef6f7245f0b0224182975f4646875c6057a420dc6da79c8e82aa0b9b
+Installed-Time: 1795749269
+
+Package: luci-i18n-opkg-zh-cn
+Version: git-22.240.58472-bdaec14
+Depends: libc, luci-app-opkg
+Status: install user installed
+Architecture: all
+Installed-Time: 1796280066
+
+Package: 8021xd
+Version: 1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-ipt-nat6
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-ipt-core, kmod-nf-nat6, kmod-ipt-core, kmod-ipt-conntrack, kmod-ipt-core, kmod-ipt-nat, kmod-ipt-core, kmod-ip6tables
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-lib-crc7
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-lib-lzo
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-crypto-acompress
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1796280234
+
+Package: gl-sdk4-ui-upnp
+Version: git-2026.231.39375-d9aa4ea-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: lua-eco-ubus
+Version: 4.1.10-2
+Depends: libc, lua-eco, libubus20251202
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-nft-queue
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-nft-core, kmod-nfnetlink-queue
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-crypto-lib-curve25519
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-crypto-kpp
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libexpat
+Version: 2.2.10-2
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: ubox
+Version: 2020-10-25-9ef88681-2
+Depends: libc, libubox20210516, ubusd, ubus, libubus20251202, libuci20130104
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: luabitop
+Version: 1.0.2-1
+Depends: libc, liblua5.1.5
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-sched-cake
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-sched-core
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-mtk-wifi-v2
+Version: git-2026.288.24064-c094973-1
+Depends: libc, lua, lua-eco, lua-eco-log, lua-eco-ubus, lua-eco-ip, liblua5.4-5.4, libuci-lua54
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kernel
+Version: 5.4.211-1-86cd10224392f0f1f47de97edd009387
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-crypto-lib-chacha20
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: blkid
+Version: 2.36.1-2
+Depends: libc, libblkid1, libuuid1
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-upnp
+Version: git-2026.162.12231-04d4125-1
+Depends: libc, lua, libuci-lua, gl-oui-rpc, gl-sdk4-utils, miniupnpd-iptables
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-crypto-chacha20poly1305
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-crypto-aead, kmod-crypto-manager
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-local-access
+Version: git-2026.299.30468-1cd4da2-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libevent2-7
+Version: 2.1.12-1
+Depends: libc
+Provides: libevent2
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: rpcd-mod-iwinfo
+Version: 2022-02-19-8d26a1ba-1
+Depends: libc, libubus20251202, libubox20210516, rpcd, libiwinfo20210430
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: luci-mod-network
+Version: git-22.244.54918-77c916e
+Depends: libc, luci-base, libiwinfo-lua, rpcd-mod-iwinfo
+Status: install user installed
+Architecture: all
+Installed-Time: 1796280066
+
+Package: lsqlite3
+Version: 0.9.5-1
+Depends: libc, lua, libsqlite3-0
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-nfnetlink-queue
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-nfnetlink
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-gl-sdk4-black_white_list
+Version: 5.4.211+git-2026.252.31004-b1bca81-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: liblua5.4-5.4
+Version: 5.4.7-1
+Depends: libc
+Provides: liblua5.4
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-nft-core
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-nfnetlink, kmod-nf-reject, kmod-nf-reject6, kmod-nf-conntrack6, kmod-nf-nat
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-p2p-daemon
+Version: git-2026.176.27114-79aa458-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: lua-eco-base64
+Version: 4.1.10-2
+Depends: libc, lua-eco
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: luci-i18n-opkg-en
+Version: git-22.240.58472-bdaec14
+Depends: libc, luci-app-opkg
+Status: install user installed
+Architecture: all
+Installed-Time: 1796280066
+
+Package: gl-sdk4-firewall
+Version: git-2026.260.44126-04cafdf-1
+Depends: libc, lua, kmod-ipt-conntrack, kmod-nf-nat, kmod-nf-nathelper, iptables-mod-fullconenat, kmod-ipt-fullconenat, ipset
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-cloud
+Version: git-2026.327.83001-b859e5e-1
+Depends: libc, lua-eco-mqtt, lua-eco-log, lua-eco-ubus, lua-eco-http, lua-eco-ubus, lua-eco-hmac, lua-eco-sha256, libopenssl1.1, libuci-lua54, lua-cjson-lua5.4, zlib, gl-sdk4-mpifd
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: luci-i18n-base-en
+Version: git-22.240.58472-bdaec14
+Depends: libc, luci-base
+Status: install user installed
+Architecture: all
+Installed-Time: 1796280065
+
+Package: kmod-fs-cifs
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-nls-base, kmod-crypto-md4, kmod-crypto-md5, kmod-crypto-sha256, kmod-crypto-sha512, kmod-crypto-cmac, kmod-crypto-hmac, kmod-crypto-arc4, kmod-crypto-aead, kmod-crypto-ccm, kmod-crypto-ecb, kmod-crypto-des
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1796280254
+
+Package: libatomic1
+Version: 8.4.0-3
+Depends: libgcc1
+Provides: libatomic
+Status: install hold installed
+Essential: yes
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-ifb
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-nls-base
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-network-quality
+Version: git-2026.231.39375-d9aa4ea-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libusp
+Version: v2.8.0-1
+Depends: libc, libamxc, libamxj, libamxd, libsahtrace, libuspprotobuf
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libnfnetlink0
+Version: 1.0.1-4
+Depends: libc
+Provides: libnfnetlink
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: uhttpd-mod-ubus
+Version: 2021-03-21-15346de8-2
+Depends: libc, uhttpd, libubus20251202, libblobmsg-json20210516
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ui-ipv6
+Version: git-2026.215.13402-588cdab-1
+Depends: libc, gl-sdk4-ui-core, gl-sdk4-ipv6
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-nf-conntrack-sip
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-nf-conntrack
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-dpi
+Version: 5.4.211+1.1.0-git-2026.307.31543-89a55d1-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: lua-eco-dns
+Version: 4.1.10-2
+Depends: libc, lua-eco, lua-eco-socket
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libtirpc
+Version: 1.3.2-1
+Depends: libc, libpthread
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: fwtool
+Version: 2019-11-12-8f7fe925-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: wwan
+Version: 2019-04-29-5
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: dhcpdiscover
+Version: 1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-base-files
+Version: git-2026.313.16514-7f29d3d-1
+Depends: libc, kmod-gl-sdk4-hw-info, conntrack, flock
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: jsonfilter
+Version: 2018-02-04-c7e938d6-1
+Depends: libc, libubox20210516, libjson-c5
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libnetfilter-cttimeout1
+Version: 1.0.0-2
+Depends: libc, libmnl0
+Provides: libnetfilter-cttimeout
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-nas-utils
+Version: git-2026.296.36868-b489507
+Depends: libc, libpthread, libuci20130104, libsqlite3-0, blkid, libcurl4, kmod-fs-ext4, kmod-fs-ntfs, kmod-fs-vfat, kmod-fs-exfat, ntfs-3g, ntfs-3g-utils, dosfstools, e2fsprogs, gl-sdk4-utils, libopenssl1.1, gl-sdk4-nas-exfat, vsftpd-tls, gl-sdk4-uci
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libnl-nf200
+Version: 3.5.0-1
+Depends: libc, libnl-route200
+Provides: libnl-nf
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-ipv6
+Version: git-2026.311.26252-b8e244d-1
+Depends: libc, libiwinfo-lua, kmod-ipt-nat6, kmod-ipt-raw6, gl-sdk4-lua-utils
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: hostapd-common
+Version: 2020-06-08-5a8b3662-40
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: iperf3
+Version: 3.10-1
+Depends: libc, libiperf3
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libpopt0
+Version: 1.16-2
+Depends: libc
+Provides: libpopt
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: wireless-tools
+Version: 29-6
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-ipt-offload
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-ipt-core, kmod-nf-flow
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-network-diag
+Version: git-2025.115.13494-368898c-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-crypto-arc4
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1796280228
+
+Package: libattr
+Version: 2.4.48-2
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-usb-net-cdc-ether
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-usb-net
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libuv1
+Version: 1.40.0-3
+Depends: libc, libpthread, librt
+Provides: libuv
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: mtkhnat_util
+Version: 1-r15812+934-46b6ee7ffc
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libnatpmp1
+Version: 20150609-3
+Depends: libc
+Provides: libnatpmp
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libfuse1
+Version: 2.9.9-1
+Depends: libc, kmod-fuse, libpthread
+Provides: libfuse
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1796280243
+
+Package: libedit
+Version: 20210419-3.1-1
+Depends: libc, libncurses6
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: wireless-regdb
+Version: 2021.08.28-1
+Depends: libc
+Status: install user installed
+Architecture: all
+Installed-Time: 1795749269
+
+Package: libinih
+Version: 62-1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-scsi-core
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: urngd
+Version: 2020-01-21-c7f7b6b6-1
+Depends: libc, libubox20210516
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-slhc
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-lib-crc-ccitt
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libogg0
+Version: 1.3.4-1
+Depends: libc
+Provides: libogg
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: mii_mgr
+Version: 1
+Depends: libc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libavahi-dbus-support
+Version: 0.8-7
+Depends: libc, dbus
+Provides: libavahi
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: iptables-mod-fullconenat
+Version: 2023-01-01-74c5e6f3-1
+Depends: libc, iptables, kmod-ipt-fullconenat
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: luci-i18n-firewall-zh-cn
+Version: git-22.240.58472-bdaec14
+Depends: libc, luci-app-firewall
+Status: install user installed
+Architecture: all
+Installed-Time: 1796280066
+
+Package: amxrt
+Version: v2.6.1-1
+Depends: libc, libamxc, libamxj, libamxp, libamxd, libamxo, libamxb, libevent2-7, libcap-ng, libamxrt
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: rpcd-mod-rrdns
+Version: 20170710
+Depends: libc, rpcd, libubox20210516, libubus20251202
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1796280067
+
+Package: ppp-mod-pppoe
+Version: 2.4.8.git-2020-10-03-3
+Depends: libc, kmod-pppoe
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-morse-driver-usb
+Version: 5.4.211+2.1.0-2
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-lib-crc7, kmod-cfg80211-intree, kmod-mac80211-intree, kmod-usb-core
+Conflicts: kmod-morse-driver-sdio
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libnghttp2-14
+Version: 1.43.0-1
+Depends: libc
+Provides: libnghttp2
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: gl-sdk4-luci
+Version: git-2026.309.10044-58f122a-1
+Depends: libc, gl-oui-rpc
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-warp
+Version: 5.4.211-2
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-mediatek_hnat
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: netifyd
+Version: 2026-10-01-5.2.17-1
+Depends: libc, ca-bundle, libatomic1, libcurl4, libmnl0, libnetfilter-conntrack3, libpcap1, libpthread, zlib, libstdcpp6, libgcrypt, libgpg-error, libcap, libnetfilter-queue1, libubox20210516, libblobmsg-json20210516, libjson-c5, libubus20251202, libuci20130104
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/config/netifyd 2245f94e589fbff89f639844feda510003f21c80d96ec8a5b2c65f964aa3ca3e
+ /etc/netifyd/netify-apps.conf 5b20771e0ee3a266c914d145fd5318f1c7460eb313544d0c8e25e1ca986b7310
+ /etc/netifyd/netify-categories.json 4aa647695c048e0201f220aa2f1ff84cafeba23e0cc7f983eaaa02bbfd094b64
+ /etc/netifyd.conf f30559360616e2aff82d0ab95909dd1b9a3e0ad299372295f28d617dab19d48b
+Installed-Time: 1796280184
+
+Package: kmod-ipt-nat
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387), kmod-ipt-core, kmod-nf-nat
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: kmod-sched-core
+Version: 5.4.211-1
+Depends: kernel (= 5.4.211-1-86cd10224392f0f1f47de97edd009387)
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: libnl-genl200
+Version: 3.5.0-1
+Depends: libc, libnl-core200
+Provides: libnl-genl
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: lsqlite3-lua5.4
+Version: 0.9.5-1
+Depends: libc, libsqlite3-0, liblua5.4-5.4
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: dnsmasq-full
+Version: 2.92-16
+Depends: libc, libubus20251202, libnettle8, kmod-ipt-ipset, libnetfilter-conntrack3
+Provides: dnsmasq
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/config/dhcp a3ab720d8cd674dced9d6c22963a900e700480d9e666285c52c0cf0a418ba5bb
+ /etc/dnsmasq.conf 1e6ab19c1ae5e70d609ac7b6246541d52042e4dee1892f825266507ef52d7dfd
+Installed-Time: 1795749269
+
+Package: gl-sdk4-led
+Version: git-2026.309.14521-08f4a8e-1
+Depends: libc, gl-sdk4-base-files
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+
+Package: lua5.4
+Version: 5.4.7-1
+Depends: libc, liblua5.4-5.4
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795749269
+

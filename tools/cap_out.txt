@@ -1,0 +1,16 @@
+=== DeX Input Interposer v2 ===
+ADB:    C:\Program Files\ADB\platform-tools\adb.exe
+Phone:  10.253.94.2:5555
+Toggle: F1 (PRT SC key) flips CAPTURE on/off.
+Quit:   ctrl+q while CAPTURE is ON.
+Run this again with  -showlog  to dump the last 40 events.
+
+Listening. Press F1 to start capturing to the phone.
+DeX CAPTURE ON — every key now goes to the phone; ctrl+q to quit
+DeX CAPTURE OFF — back to Windows
+DeX CAPTURE ON — every key now goes to the phone; ctrl+q to quit
+DeX CAPTURE OFF — back to Windows
+DeX CAPTURE ON — every key now goes to the phone; ctrl+q to quit
+DeX CAPTURE OFF — back to Windows
+DeX CAPTURE ON — every key now goes to the phone; ctrl+q to quit
+DeX CAPTURE OFF — back to Windows

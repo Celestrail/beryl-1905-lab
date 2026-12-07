@@ -1,0 +1,1686 @@
+BERYL FULL SETTINGS BACKUP - REVIEW DUMP
+source tarball: beryl_backup_20261206_234612.tar.gz   (524 entries, pulled 2026-12-06 23:49:20)
+============================================================
+
+
+===== GLFAN (/etc/config/glfan) =====
+
+config globals 'globals'
+	option sysfs '/sys/devices/virtual/thermal/thermal_zone0/temp'
+	option div '1000'
+	option minimum_temperature '0'
+	option warn_temperature '0'
+	option temperature '0'
+	option enabled '0'
+
+
+
+===== GL_FAN INIT (/etc/init.d/gl_fan) =====
+#!/bin/sh  /etc/rc.common
+
+START=99
+
+USE_PROCD=1
+
+PROG=/usr/bin/gl_fan
+
+get_fan_config() {
+    config_get enabled $1 enabled
+    config_get sysfs $1 sysfs
+    config_get div $1 div
+    config_get temperature $1 temperature
+    config_get proportion $1 proportion
+    config_get integration $1 integration
+    config_get differential $1 differential
+    config_get debug $1 debug
+}
+
+start_service() {
+    config_load glfan
+    config_foreach get_fan_config globals
+
+    [ "$enabled" != "1" ] && exit
+    [ -n "$sysfs" ] && PROG="$PROG -T $sysfs"
+    [ -n "$div" ] && PROG="$PROG -D $div"
+    [ -n "$temperature" ] && PROG="$PROG -t $temperature"
+    [ -n "$proportion" ] && PROG="$PROG -p $proportion"
+    [ -n "$integration" ] && PROG="$PROG -i $integration"
+    [ -n "$differential" ] && PROG="$PROG -d $differential"
+    [ "$debug" = "1" ] && PROG="$PROG -v"
+
+    procd_open_instance
+    procd_set_param respawn
+    procd_set_param stderr 1
+    procd_set_param command $PROG
+    procd_close_instance
+}
+
+stop_service() {
+    kill -9 $(pgrep -f '/usr/bin/gl_fan') 2>/dev/null
+    echo 0 > /sys/class/thermal/cooling_device0/cur_state
+}
+
+===== ADGUARDHOME UCI (/etc/config/adguardhome) =====
+
+config adguardhome 'config'
+	option override_vpn '1'
+	option dns_enabled '1'
+	option enabled '1'
+
+
+
+===== ADGUARDHOME config.yaml (/etc/AdGuardHome/config.yaml) =====
+http:
+  pprof:
+    port: 6060
+    enabled: false
+  address: 0.0.0.0:3000
+  session_ttl: 720h
+users: []
+auth_attempts: 5
+block_auth_min: 15
+http_proxy: ""
+language: ""
+theme: auto
+dns:
+  bind_hosts:
+    - 0.0.0.0
+  port: 3053
+  anonymize_client_ip: false
+  ratelimit: 20
+  ratelimit_subnet_len_ipv4: 24
+  ratelimit_subnet_len_ipv6: 56
+  ratelimit_whitelist: []
+  refuse_any: true
+  upstream_dns:
+    - '[/starhubgo.com/mediacorp.sg/sh-ifs.com/]172.17.5.68'
+    - 1.1.1.1
+    - 114.114.114.114
+    - 8.8.8.8
+    - 119.29.29.29
+  upstream_dns_file: ""
+  bootstrap_dns:
+    - 9.9.9.10
+    - 149.112.112.10
+    - 2620:fe::10
+    - 2620:fe::fe:10
+  fallback_dns: []
+  upstream_mode: fastest_addr
+  fastest_timeout: 1s
+  allowed_clients: []
+  disallowed_clients: []
+  blocked_hosts:
+    - version.bind
+    - id.server
+    - hostname.bind
+  trusted_proxies:
+    - 127.0.0.0/8
+    - ::1/128
+  cache_enabled: true
+  cache_size: 4194304
+  cache_ttl_min: 0
+  cache_ttl_max: 0
+  cache_optimistic: false
+  cache_optimistic_answer_ttl: 30s
+  cache_optimistic_max_age: 12h
+  bogus_nxdomain: []
+  aaaa_disabled: false
+  enable_dnssec: false
+  edns_client_subnet:
+    custom_ip: ""
+    enabled: false
+    use_custom: false
+  max_goroutines: 64
+  handle_ddr: true
+  ipset: []
+  ipset_file: ""
+  bootstrap_prefer_ipv6: false
+  enable_conntrack: true
+  upstream_timeout: 3s
+  private_networks: []
+  use_private_ptr_resolvers: true
+  local_ptr_upstreams: []
+  use_dns64: false
+  dns64_prefixes: []
+  serve_http3: false
+  use_http3_upstreams: false
+  serve_plain_dns: true
+  hostsfile_enabled: true
+  pending_requests:
+    enabled: true
+tls:
+  enabled: false
+  server_name: ""
+  force_https: false
+  port_https: 443
+  port_dns_over_tls: 853
+  port_dns_over_quic: 784
+  port_dnscrypt: 0
+  dnscrypt_config_file: ""
+  allow_unencrypted_doh: false
+  certificate_chain: ""
+  private_key: ""
+  certificate_path: ""
+  private_key_path: ""
+  strict_sni_check: false
+querylog:
+  dir_path: ""
+  ignored: []
+  interval: 2160h
+  size_memory: 1000
+  enabled: true
+  ignored_enabled: false
+  file_enabled: false
+statistics:
+  dir_path: ""
+  ignored: []
+  interval: 24h
+  enabled: true
+  ignored_enabled: false
+filters:
+  - enabled: true
+    url: https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt
+    name: AdGuard DNS filter
+    id: 1
+  - enabled: true
+    url: https://adaway.org/hosts.txt
+    name: AdAway Default Blocklist
+    id: 2
+whitelist_filters: []
+user_rules:
+  - '@@||uid.mediacorp.sg^'
+  - '@@||tv.springserve.com^'
+dhcp:
+  enabled: false
+  interface_name: ""
+  local_domain_name: lan
+  dhcpv4:
+    gateway_ip: ""
+    subnet_mask: ""
+    range_start: ""
+    range_end: ""
+    lease_duration: 86400
+    icmp_timeout_msec: 1000
+    options: []
+  dhcpv6:
+    range_start: ""
+    lease_duration: 86400
+    ra_slaac_only: false
+    ra_allow_slaac: false
+filtering:
+  blocking_ipv4: ""
+  blocking_ipv6: ""
+  blocked_services:
+    schedule:
+      time_zone: UTC
+    ids: []
+  protection_disabled_until: null
+  safe_search:
+    enabled: false
+    bing: true
+    duckduckgo: true
+    ecosia: true
+    google: true
+    pixabay: true
+    yandex: true
+    youtube: true
+  blocking_mode: default
+  parental_block_host: family-block.dns.adguard.com
+  safebrowsing_block_host: standard-block.dns.adguard.com
+  rewrites: []
+  safe_fs_patterns:
+    - /etc/AdGuardHome/data/userfilters/*
+  safebrowsing_cache_size: 1048576
+  safesearch_cache_size: 1048576
+  parental_cache_size: 1048576
+  cache_time: 30
+  filters_update_interval: 1
+  blocked_response_ttl: 10
+  filtering_enabled: true
+  rewrites_enabled: true
+  parental_enabled: false
+  safebrowsing_enabled: false
+  protection_enabled: true
+clients:
+  runtime_sources:
+    whois: true
+    arp: true
+    rdns: true
+    dhcp: true
+    hosts: true
+  persistent: []
+log:
+  enabled: true
+  file: ""
+  max_backups: 0
+  max_size: 100
+  max_age: 3
+  compress: false
+  local_time: false
+  verbose: false
+os:
+  group: ""
+  user: ""
+  rlimit_nofile: 0
+schema_version: 33
+
+
+===== GL-MESH UCI (/etc/config/gl-mesh) =====
+
+config base
+	option mode 'controller'
+	option log_level 'DEBUG'
+	option log_path '/var/log/gl-mesh'
+	option ts_guest_vid '4002'
+	option ts_iot_vid '4003'
+	option ts_enabled '1'
+	option enabled '1'
+	option onboard '1'
+	option new_join_confirmed '1'
+
+config node
+	option name '193'
+	option manufacturer 'Nokia'
+	option model 'Beacon 2'
+	option factory_mac 'MAC_17'
+	option mac 'MAC_17'
+
+config node
+	option name '195'
+	option manufacturer 'Nokia'
+	option model 'Beacon 2'
+	option factory_mac 'MAC_24'
+	option mac 'MAC_24'
+
+
+
+===== PRPLMESH UCI (/etc/config/prplmesh) =====
+
+config prplmesh 'config'
+	option enable '1'
+	option rdkb_extensions '0'
+	option band_steering '0'
+	option client_roaming '0'
+	option dfs_reentry '0'
+	option passive_mode '1'
+	option ssid 'test_ssid'
+	option mode_enabled 'WPA2-Personal'
+	option wep_key '123456789a'
+	option key_passphrase 'test_passphrase'
+	option mem_only_psk '0'
+	option backhaul_band 'auto'
+	option certification_mode '0'
+	option stop_on_failure_attempts '1'
+	option management_mode 'Multi-AP-Controller-and-Agent'
+	option operating_mode 'Gateway'
+	option master '1'
+	option gateway '1'
+	option wired_backhaul '0'
+	option onboarding '1'
+	option operational '1'
+
+config wifi-device 'radio0'
+	option hostap_iface 'wlan0'
+	option sta_iface 'wlan0'
+	option dcs_enable '0'
+	option dcs_channel_pool '36-48,149-165'
+	option dcs_interval_sec '15'
+	option dcs_dwell_msec '40'
+	option dcs_refresh_sec '86400'
+
+config wifi-device 'radio1'
+	option hostap_iface 'wlan1'
+	option sta_iface 'wlan1'
+	option dcs_enable '0'
+	option dcs_channel_pool '1,6,11'
+	option dcs_interval_sec '15'
+	option dcs_dwell_msec '40'
+	option dcs_refresh_sec '86400'
+
+
+
+===== GL-CLOUD UCI (/etc/config/gl-cloud) =====
+
+config cloud
+	option log 'INFO'
+	option enable '1'
+	option server 'gslb-eu.goodcloud.xyz'
+	option reset_uuid 'a644b5371d044139a11a600db987856c'
+	option token '9c58cfb2496146c3aed49c8a0350ec5f'
+	option username 'Celestrail'
+	option email '__AUTHOR_EMAIL__'
+	option bindtype 'self'
+	option bindtime '1782489656464'
+
+
+
+===== GL-DPI UCI (/etc/config/gl_dpi) =====
+
+config gl_dpi 'dpi_config'
+	option log 'INFO'
+	option lib_auto_upgrade '0'
+	option ota_auto_upgrade '0'
+	option updateTime '0'
+	option app_close_state '000'
+	option lib_version '20260226_01'
+	option lib_update_time '1788538979'
+	option expire_time '1813968000'
+	option base_status '1'
+
+
+
+===== NETWORK (/etc/config/network) =====
+
+config interface 'loopback'
+	option device 'lo'
+	option proto 'static'
+	option ipaddr '127.0.0.1'
+	option netmask '255.0.0.0'
+
+config globals 'globals'
+	option ula_prefix 'fddc:a163:6417::/48'
+	option packet_steering '1'
+
+config device
+	option name 'br-lan'
+	option type 'bridge'
+	list ports 'eth1'
+	option macaddr 'MAC_09'
+	option igmp_snooping '1'
+	option priority '0'
+	option max_age '8'
+	option hello_time '1'
+	option forward_delay '2'
+	option stp '1'
+
+config device
+	option name 'eth1'
+	option macaddr 'MAC_09'
+
+config interface 'lan'
+	option device 'br-lan'
+	option proto 'static'
+	option ipaddr '192.168.8.1'
+	option netmask '255.255.255.0'
+	option display_name 'main'
+	option isolate '0'
+	option ip6assign '64'
+	option ip6hint '0000'
+	option ip6ifaceid '::1'
+	option ip6class 'local'
+
+config device
+	option name 'eth0'
+	option macaddr 'MAC_08'
+
+config interface 'wan'
+	option device 'eth0'
+	option proto 'dhcp'
+	option force_link '0'
+	option classlessroute '0'
+	option ipv6 '1'
+	option metric '1'
+	option disabled '0'
+
+config interface 'wan6'
+	option proto 'dhcpv6'
+	option device '@wan'
+	option disabled '0'
+	option metric '1'
+
+config interface 'guest'
+	option force_link '1'
+	option device 'br-guest'
+	option proto 'static'
+	option ipaddr '192.168.9.1'
+	option netmask '255.255.255.0'
+	option multicast_querier '1'
+	option igmp_snooping '0'
+	option isolate '1'
+	option disabled '1'
+	option display_name 'guest'
+	option vlan_id '9'
+	option ip6prefix 'fddc:a163:6417::/48'
+	option ip6assign '64'
+	option ip6hint '0001'
+	option ip6ifaceid '::1'
+	option ip6class 'guest'
+
+config device
+	option name 'br-guest'
+	option type 'bridge'
+	option bridge_empty '1'
+	option macaddr 'MAC_34'
+	option igmp_snooping '1'
+
+config interface 'iot'
+	option force_link '1'
+	option device 'br-iot'
+	option proto 'static'
+	option ipaddr '192.168.10.1'
+	option netmask '255.255.255.0'
+	option delegate '0'
+	option multicast_querier '1'
+	option igmp_snooping '0'
+	option isolate '1'
+	option disabled '1'
+	option display_name 'iot'
+	option vlan_id '10'
+
+config device
+	option name 'br-iot'
+	option type 'bridge'
+	option bridge_empty '1'
+	option macaddr 'MAC_30'
+	option igmp_snooping '1'
+
+config rule 'policy_relay_lo_rt_lan'
+	option lookup '16800'
+	option in 'loopback'
+	option priority '1'
+
+config interface 'tethering6'
+	option device '@tethering'
+	option proto 'dhcpv6'
+	option disabled '0'
+	option metric '3'
+
+config interface 'wwan6'
+	option device '@wwan'
+	option proto 'dhcpv6'
+	option disabled '0'
+	option metric '2'
+
+config interface 'modem_1_1_s1_6'
+	option ifname '@modem_1_1_s1'
+	option proto 'dhcpv6'
+	option disabled '0'
+
+config interface 'modem_2_1_s1_6'
+	option ifname '@modem_2_1_s1'
+	option proto 'dhcpv6'
+	option disabled '0'
+
+config interface 'tethering'
+	option proto 'dhcp'
+	option disabled '1'
+	option metric '3'
+	option classlessroute '0'
+
+config route
+	option interface 'wan'
+	option target '172.17.5.68/32'
+	option gateway '116.89.0.1'
+
+config route
+	option interface 'wan'
+	option target '172.17.5.4/32'
+	option gateway '116.89.0.1'
+
+config interface 'wwan'
+	option proto 'dhcp'
+	option classlessroute '0'
+	option metric '2'
+	option mtu '1500'
+
+
+
+===== WIRELESS (/etc/config/wireless) =====
+
+config wifi-device 'mt798111'
+	option type 'mtk'
+	option band '2g'
+	option htmode 'HE40'
+	option channel 'auto'
+	option disabled '0'
+	option legacy_rates '0'
+	option ctp '100'
+	option noscan '0'
+	option hwmode '11g'
+	option country 'SG'
+	option random_bssid '1'
+	option txpower '100'
+
+config wifi-iface 'wifi2g'
+	option device 'mt798111'
+	option mode 'ap'
+	option network 'lan'
+	option ifname 'ra0'
+	option factory_macaddr 'MAC_10'
+	option encryption 'psk2'
+	option wds '1'
+	option isolate '0'
+	option hidden '0'
+	option ieee80211k '1'
+	option bss_transition '1'
+	option init '1'
+	option notify_mgmt_frames '1'
+	option multi_ap '2'
+	option wps_cred_add_sae '1'
+	option ssid 'Jim'
+	option key 'jimjim123'
+	option igmp_snooping '1'
+	option multi_ap_backhaul_ssid 'gl-mesh-bh-9rsjOYI2Mn'
+	option multi_ap_backhaul_key 'Vaqxy2O8'
+	option random_bssid '0'
+	option macaddr 'MAC_10'
+
+config wifi-device 'mt798112'
+	option type 'mtk'
+	option band '5g'
+	option channel 'auto'
+	option disabled '0'
+	option ctp '100'
+	option htmode 'HE160'
+	option hwmode '11a'
+	option country 'SG'
+	option random_bssid '1'
+	option txpower '100'
+
+config wifi-iface 'wifi5g'
+	option device 'mt798112'
+	option mode 'ap'
+	option network 'lan'
+	option ifname 'rax0'
+	option factory_macaddr 'MAC_11'
+	option encryption 'psk2'
+	option wds '1'
+	option isolate '0'
+	option hidden '0'
+	option ieee80211k '1'
+	option bss_transition '1'
+	option init '1'
+	option notify_mgmt_frames '1'
+	option multi_ap '2'
+	option wps_cred_add_sae '1'
+	option wps_pushbutton '1'
+	option ssid 'Jim'
+	option key 'jimjim123'
+	option igmp_snooping '1'
+	option random_bssid '0'
+	option macaddr 'MAC_11'
+	option multi_ap_backhaul_ssid 'bh-6Q1Nep3K0A'
+	option multi_ap_backhaul_key 'jiL29o3F'
+
+config wifi-iface 'guest2g'
+	option device 'mt798111'
+	option network 'guest'
+	option mode 'ap'
+	option ifname 'ra1'
+	option encryption 'psk2'
+	option key 'goodlife'
+	option ssid 'GL-MT3000-bf6-Guest'
+	option factory_macaddr 'MAC_12'
+	option guest '1'
+	option disabled '1'
+	option wds '1'
+	option isolate '1'
+	option hidden '0'
+	option init '0'
+	option random_bssid '1'
+	option notify_mgmt_frames '1'
+	option igmp_snooping '1'
+	option macaddr 'MAC_29'
+
+config wifi-iface 'guest5g'
+	option device 'mt798112'
+	option network 'guest'
+	option mode 'ap'
+	option ifname 'rax1'
+	option encryption 'psk2'
+	option key 'goodlife'
+	option ssid 'GL-MT3000-bf6-5G-Guest'
+	option factory_macaddr 'MAC_13'
+	option guest '1'
+	option disabled '1'
+	option wds '1'
+	option isolate '1'
+	option hidden '0'
+	option init '0'
+	option random_bssid '1'
+	option notify_mgmt_frames '1'
+	option igmp_snooping '1'
+	option macaddr 'MAC_32'
+
+config wifi-iface 'iot2g'
+	option device 'mt798111'
+	option network 'iot'
+	option mode 'ap'
+	option ifname 'ra2'
+	option encryption 'psk2'
+	option key 'goodlife'
+	option ssid 'GL-MT3000-bf6-IoT'
+	option factory_macaddr 'MAC_14'
+	option iot '1'
+	option disabled '1'
+	option wds '1'
+	option isolate '1'
+	option hidden '0'
+	option init '0'
+	option random_bssid '1'
+	option notify_mgmt_frames '1'
+	option igmp_snooping '1'
+	option macaddr 'MAC_31'
+
+config wifi-iface 'iot5g'
+	option device 'mt798112'
+	option network 'iot'
+	option mode 'ap'
+	option ifname 'rax2'
+	option encryption 'psk2'
+	option key 'goodlife'
+	option ssid 'GL-MT3000-bf6-5G-IoT'
+	option factory_macaddr 'MAC_15'
+	option iot '1'
+	option disabled '1'
+	option wds '1'
+	option isolate '1'
+	option hidden '0'
+	option init '0'
+	option random_bssid '1'
+	option notify_mgmt_frames '1'
+	option igmp_snooping '1'
+	option macaddr 'MAC_13'
+
+config wifi-iface 'bsta5g'
+	option device 'mt798112'
+	option mode 'sta'
+	option ifname 'apclix0'
+	option multi_ap '1'
+	option wps_cred_add_sae '1'
+	option disabled '1'
+	option default_disabled '1'
+	option macaddr 'MAC_39'
+
+config wifi-device 'halow0'
+	option type 'morse'
+	option band 's1g'
+	option hwmode '11ah'
+	option country 'EU'
+	option reconf '0'
+	option s1g_chanbw '2'
+	option channel 'auto'
+	option disabled '1'
+	option random_bssid '1'
+
+config wifi-iface 'wifis1g0'
+	option device 'halow0'
+	option mode 'ap'
+	option wds '1'
+	option ifname 'wlan3'
+	option network 'lan'
+	option ssid 'GL-Dongle-bf6-S1G'
+	option encryption 'sae'
+	option key '2SJSDB5F9P'
+	option disabled '1'
+	option random_bssid '1'
+	option init '1'
+	option macaddr 'MAC_40'
+
+config wifi-iface 'bbss5g'
+	option device 'mt798112'
+	option mode 'ap'
+	option ifname 'rax3'
+	option disabled '0'
+	option network 'lan'
+	option wds '1'
+	option ieee80211k '1'
+	option bss_transition '1'
+	option multi_ap '1'
+	option hidden '1'
+	option notify_mgmt_frames '1'
+	option encryption 'sae-mixed'
+	option macaddr 'MAC_03'
+	option ssid 'bh-6Q1Nep3K0A'
+	option key 'jiL29o3F'
+
+
+
+===== FIREWALL (/etc/config/firewall) =====
+
+config include 'vpnclient'
+	option type 'script'
+	option reload '0'
+	option path '/etc/firewall.vpnclient'
+
+config defaults
+	option syn_flood '1'
+	option input 'ACCEPT'
+	option output 'ACCEPT'
+	option forward 'REJECT'
+
+config zone
+	option name 'lan'
+	list network 'lan'
+	option input 'ACCEPT'
+	option output 'ACCEPT'
+	option forward 'ACCEPT'
+
+config zone
+	option name 'wan'
+	option output 'ACCEPT'
+	option forward 'REJECT'
+	option masq '1'
+	option mtu_fix '1'
+	option input 'DROP'
+	list network 'wan'
+	list network 'wan6'
+	list network 'wwan'
+	list network 'tethering'
+	option masq6 '1'
+
+config forwarding
+	option src 'lan'
+	option dest 'wan'
+	option enabled '1'
+
+config rule
+	option name 'Allow-DHCP-Renew'
+	option src 'wan'
+	option proto 'udp'
+	option dest_port '68'
+	option target 'ACCEPT'
+	option family 'ipv4'
+
+config rule
+	option name 'Allow-IGMP'
+	option src 'wan'
+	option proto 'igmp'
+	option family 'ipv4'
+	option target 'ACCEPT'
+
+config rule
+	option name 'Allow-DHCPv6'
+	option src 'wan'
+	option proto 'udp'
+	option dest_port '546'
+	option family 'ipv6'
+	option target 'ACCEPT'
+
+config rule
+	option name 'Allow-MLD'
+	option src 'wan'
+	option proto 'icmp'
+	option src_ip 'fe80::/10'
+	list icmp_type '130/0'
+	list icmp_type '131/0'
+	list icmp_type '132/0'
+	list icmp_type '143/0'
+	option family 'ipv6'
+	option target 'ACCEPT'
+
+config rule
+	option name 'Allow-ICMPv6-Input'
+	option src 'wan'
+	option proto 'icmp'
+	option limit '1000/sec'
+	option family 'ipv6'
+	option target 'ACCEPT'
+	list icmp_type 'destination-unreachable'
+	list icmp_type 'packet-too-big'
+	list icmp_type 'time-exceeded'
+	list icmp_type 'bad-header'
+	list icmp_type 'unknown-header-type'
+	list icmp_type 'router-solicitation'
+	list icmp_type 'neighbour-solicitation'
+	list icmp_type 'router-advertisement'
+	list icmp_type 'neighbour-advertisement'
+
+config rule
+	option name 'Allow-ICMPv6-Forward'
+	option src 'wan'
+	option dest '*'
+	option proto 'icmp'
+	option limit '1000/sec'
+	option family 'ipv6'
+	option target 'ACCEPT'
+	list icmp_type 'destination-unreachable'
+	list icmp_type 'packet-too-big'
+	list icmp_type 'time-exceeded'
+	list icmp_type 'bad-header'
+	list icmp_type 'unknown-header-type'
+
+config rule
+	option name 'Allow-IPSec-ESP'
+	option src 'wan'
+	option dest 'lan'
+	option proto 'esp'
+	option target 'ACCEPT'
+
+config rule
+	option name 'Allow-ISAKMP'
+	option src 'wan'
+	option dest 'lan'
+	option dest_port '500'
+	option proto 'udp'
+	option target 'ACCEPT'
+
+config rule
+	option name 'Support-UDP-Traceroute'
+	option src 'wan'
+	option dest_port '33434:33689'
+	option proto 'udp'
+	option family 'ipv4'
+	option target 'REJECT'
+	option enabled 'false'
+
+config include
+	option path '/etc/firewall.user'
+
+config zone
+	option name 'guest'
+	option network 'guest'
+	option forward 'REJECT'
+	option output 'ACCEPT'
+	option input 'REJECT'
+
+config forwarding
+	option src 'guest'
+	option dest 'wan'
+	option enabled '1'
+
+config rule
+	option name 'Allow-DHCP'
+	option src 'guest'
+	option target 'ACCEPT'
+	option proto 'udp'
+	option dest_port '67-68'
+
+config rule
+	option name 'Allow-DNS'
+	option src 'guest'
+	option target 'ACCEPT'
+	option proto 'tcp udp'
+	option dest_port '53'
+
+config zone
+	option name 'iot'
+	option network 'iot'
+	option forward 'REJECT'
+	option output 'ACCEPT'
+	option input 'REJECT'
+
+config forwarding
+	option src 'iot'
+	option dest 'wan'
+	option enabled '1'
+
+config rule
+	option name 'Allow-DHCP'
+	option src 'iot'
+	option target 'ACCEPT'
+	option proto 'udp'
+	option dest_port '67-68'
+
+config rule
+	option name 'Allow-DNS'
+	option src 'iot'
+	option target 'ACCEPT'
+	option proto 'tcp udp'
+	option dest_port '53'
+
+config rule
+	option name 'Block-LAN-mgmt-guest'
+	option src 'lan'
+	option dest_ip '192.168.9.1'
+	option proto 'tcp udp'
+	option dest_port '80 443 8080 8443'
+	option target 'REJECT'
+
+config rule
+	option name 'Block-LAN-mgmt-iot'
+	option src 'lan'
+	option dest_ip '192.168.10.1'
+	option proto 'tcp udp'
+	option dest_port '80 443 8080 8443'
+	option target 'REJECT'
+
+config include 'nat6'
+	option path '/etc/firewall.nat6'
+	option reload '1'
+
+config include 'dns_order'
+	option type 'script'
+	option path '/etc/firewall.dns_order'
+	option reload '1'
+	option enabled '1'
+
+config include
+	option enabled '1'
+	option type 'script'
+	option path '/etc/netifyd/iptables-init.sh'
+	option reload '1'
+	option fw4_compatible '1'
+
+config include
+	option enabled '1'
+	option type 'script'
+	option path '/etc/gl_dpi_qos_firewall_reload.sh'
+	option reload '1'
+	option fw4_compatible '1'
+
+config include 'security'
+	option type 'script'
+	option path '/etc/firewall.security'
+	option reload '1'
+
+config include
+	option type 'script'
+	option path '/etc/firewall.pf'
+	option reload '0'
+
+config rule 'glipv6_guest_dhcp'
+	option name 'Allow-DHCP-IPV6'
+	option src 'guest'
+	option target 'ACCEPT'
+	option proto 'udp'
+	option dest_port '546:547'
+	option family 'ipv6'
+
+config rule 'glipv6_guest_icmp'
+	option name 'Allow-ICMP-IPV6'
+	option src 'guest'
+	option target 'ACCEPT'
+	option proto 'icmp'
+	option dest_port '58'
+	option family 'ipv6'
+
+config rule 'sambasharewan'
+	option src 'wan'
+	option dest_port '137 138 139 445'
+	option dest_proto 'tcpudp'
+	option target 'DROP'
+	option gl_prio '2'
+
+config rule 'sambasharelan'
+	option src 'lan'
+	option dest_port '137 138 139 445'
+	option dest_proto 'tcpudp'
+	option target 'ACCEPT'
+	option gl_prio '2'
+
+config rule 'glnas_ser'
+	option src 'wan'
+	option dest_port '6000-6002'
+	option dest_proto 'tcp'
+	option target 'DROP'
+	option gl_prio '2'
+
+config rule 'webdav_wan'
+	option src 'wan'
+	option dest_port '6008'
+	option dest_proto 'tcp'
+	option target 'DROP'
+	option gl_prio '2'
+
+config include 'portal_ttl'
+	option path '/etc/firewall-portal.user'
+	option reload '1'
+
+config redirect
+	option name 'BiglyBT-seed'
+	option src 'wan'
+	option src_dport '45000'
+	option dest 'lan'
+	option dest_ip '192.168.8.137'
+	option dest_port '45000'
+	option proto 'tcp udp'
+	option target 'DNAT'
+
+config include 'ethernet_ttl'
+	option type 'script'
+	option reload '1'
+	option path '/etc/firewall.ethernet_ttl'
+
+config include 'gl_upnp_reload'
+	option enabled '1'
+	option type 'script'
+	option path '/usr/lib/gl-upnp/firewall-reload.sh'
+	option reload '1'
+	option fw4_compatible '1'
+
+config include 'miniupnpd'
+	option type 'script'
+	option path '/usr/share/miniupnpd/firewall.include'
+	option family 'any'
+	option reload '1'
+
+config include 'glblock'
+	option type 'script'
+	option path '/usr/bin/gl_block.sh'
+	option reload '1'
+
+
+
+===== RC.LOCAL (/etc/rc.local) =====
+# Put your custom commands here that should be executed once
+# the system init finished. By default this file does nothing.
+
+. /lib/functions/gl_util.sh
+remount_ubifs
+
+echo 3 > /proc/sys/vm/drop_caches
+exit 0
+
+
+===== OPENPKG STATUS (/var/opkg/status) =====
+(err "filename 'var/opkg/status' not found")
+
+===== DEVICEINFO (dir) =====
+(err "filename 'etc/DeviceInfo' not found")
+
+===== HOTPLUG.D =====
+
+--- etc/hotplug.d/block ---
+
+--- etc/hotplug.d/carrier ---
+
+--- etc/hotplug.d/dhcp ---
+
+--- etc/hotplug.d/dhcpv6 ---
+
+--- etc/hotplug.d/gl-tertf ---
+
+--- etc/hotplug.d/ieee80211 ---
+
+--- etc/hotplug.d/iface ---
+
+--- etc/hotplug.d/kmwan ---
+
+--- etc/hotplug.d/neigh ---
+
+--- etc/hotplug.d/net ---
+
+--- etc/hotplug.d/ntp ---
+
+--- etc/hotplug.d/openvpn ---
+
+--- etc/hotplug.d/tftp ---
+
+--- etc/hotplug.d/tty ---
+
+--- etc/hotplug.d/usb ---
+
+--- etc/hotplug.d/usbmisc ---
+
+--- etc/hotplug.d/watchdog ---
+
+--- etc/hotplug.d/wireguard ---
+
+
+===== GL-SWITCH.D =====
+
+--- etc/gl-switch.d/GoodPAS.sh ---
+#!/bin/sh
+
+case "$1" in on|off) ;; *) exit 1 ;; esac
+# shellcheck source=/dev/null
+. /lib/functions/gl_util.sh
+
+fail() {
+    logger -t gl-switch "GoodPAS: $*"
+    exit 1
+}
+
+apply_action() {
+    case "$action" in
+        on) method=IPRB_secondary_start_connect ;;
+        off) method=IPRB_secondary_pause_connect ;;
+    esac
+    logger -t gl-switch "GoodPAS $action: applying"
+    response=$(ubus -t 90 call gl-session call \
+        "{\"module\":\"mptun\",\"func\":\"$method\",\"params\":{}}") ||
+        fail "$action: RPC transport failed"
+    result_type='' error_type='' err_code='' err_msg=''
+    json_load "$response" 2>/dev/null || fail "$action: Invalid RPC response"
+    json_get_type result_type result
+    case "$result_type" in object|array) ;; *) fail "$action: Missing RPC result" ;; esac
+    json_get_type error_type error
+    [ -z "$error_type" ] || fail "$action: RPC returned an error"
+    json_select result
+    json_get_var err_code err_code
+    json_get_var err_msg err_msg
+    if [ -n "$err_code" ] && [ "$err_code" != 0 ]; then
+        fail "$action: RPC failed (code=$err_code): $err_msg"
+    fi
+    [ -z "$err_msg" ] || fail "$action: RPC business error: $err_msg"
+    logger -t gl-switch "GoodPAS $action: applied"
+}
+
+# The caller holds gl-switch.lock. Events only wake this bounded reconciliation;
+# the stable physical position, rather than the queued event, selects the RPC.
+previous=
+samples=0
+changes=0
+last_applied=
+while [ "$samples" -lt 8 ]; do
+    [ "$(uci -q get switch-button.@main[0].func)" = GoodPAS ] || exit 0
+    sleep 1
+    [ "$(uci -q get switch-button.@main[0].func)" = GoodPAS ] || exit 0
+    action=$(get_switch_button_status)
+    case "$action" in on|off) ;; *) fail "Cannot read physical switch" ;; esac
+    samples=$((samples + 1))
+    if [ "$action" != "$previous" ]; then
+        previous=$action
+        continue
+    fi
+    if [ "$(uci -q get mptun.global.service_mode)" != IPRB ] ||
+        [ "$(uci -q get mptun.IPRB.identity)" != secondary ]; then
+        fail "GoodPAS secondary is not configured"
+    fi
+    disabled=$(uci -q get mptun.IPRB.disabled)
+    case "$disabled" in
+        ''|0) applied=on ;;
+        1) applied=off ;;
+        *) fail "Invalid GoodPAS enabled state" ;;
+    esac
+    [ "$action" != "$applied" ] || exit 0
+    [ "$changes" -lt 2 ] || fail "Switch did not converge; stopping"
+    [ "$action" != "$last_applied" ] || fail "$action: RPC did not persist requested state"
+    apply_action
+    last_applied=$action
+    chan
+--- etc/gl-switch.d/adguardhome.sh ---
+#!/bin/sh
+
+action=$1
+status=$(uci -q get adguardhome.config.enabled)
+
+if [ "$action" = "on" -a "$status" != "1" ];then
+    ubus call gl-session call '{"module":"adguardhome", "func":"set_config", "params": {"enabled": true}}'
+fi
+
+if [ "$action" = "off" -a "$status" != "0" ];then
+    ubus call gl-session call '{"module":"adguardhome", "func":"set_config", "params": {"enabled": false}}'
+fi
+
+sleep 5
+
+--- etc/gl-switch.d/led.sh ---
+#!/bin/sh
+action=$1
+
+[ "$action" = "on" ] && /etc/init.d/gl_led turnon
+
+[ "$action" = "off" ] && /etc/init.d/gl_led turnoff
+
+sleep 5
+
+--- etc/gl-switch.d/openvpn.sh ---
+#!/bin/sh
+. /lib/functions/gl_util.sh
+
+action=$1
+
+PORT=$(cat /etc/nginx/conf.d/gl.conf |grep -E "    listen [0-9]+;" |grep -oE '[0-9]+'| head -1)
+[ -z "$PORT" ] && PORT=80
+
+if [ "$action" = "on" ];then
+	result=`curl -H 'glinet: 1' -s -k http://127.0.0.1:$PORT/rpc -d "{\"jsonrpc\":\"2.0\",\"method\":\"call\",\"params\":[\"\",\"ovpn-client\",\"get_status\",{}],\"id\":1}" | jsonfilter -e @.result`
+	status=`echo $result | jsonfilter -e @.status`
+	group_id=`echo $result | jsonfilter -e @.group_id`
+	client_id=`echo $result | jsonfilter -e @.client_id`
+	if [ "$status" = "0" -a -n "$group_id" -a "$group_id" != "0" -a -n "$client_id" -a "$client_id" != "0" ];then
+		mcu_send_message "Turning OVPN ON"
+		curl -H 'glinet: 1' -s -k http://127.0.0.1:$PORT/rpc -d "{\"jsonrpc\":\"2.0\",\"method\":\"call\",\"params\":[\"\",\"ovpn-client\",\"start\",{\"group_id\":$group_id,\"client_id\":$client_id}],\"id\":1}"
+	fi
+fi
+
+if [ "$action" = "off" ];then
+	result=`curl -H 'glinet: 1' -s -k http://127.0.0.1:$PORT/rpc -d "{\"jsonrpc\":\"2.0\",\"method\":\"call\",\"params\":[\"\",\"ovpn-client\",\"get_status\",{}],\"id\":1}" | jsonfilter -e @.result`
+	status=`echo $result | jsonfilter -e @.status`
+	group_id=`echo $result | jsonfilter -e @.group_id`
+	client_id=`echo $result | jsonfilter -e @.client_id`
+	if [ "$status" != "0" -a -n "$group_id" -a -n "$client_id" ];then
+		mcu_send_message "Turning OVPN OFF"
+		curl -H 'glinet: 1' -s -k http://127.0.0.1:$PORT/rpc -d "{\"jsonrpc\":\"2.0\",\"method\":\"call\",\"params\":[\"\",\"ovpn-client\",\"stop\",{\"group_id\":$group_id,\"client_id\":$client_id}],\"id\":1}"
+	fi
+fi
+
+sleep 5
+
+--- etc/gl-switch.d/repeater.sh ---
+#!/bin/sh
+
+action=$1
+
+[ "$action" = "on" ] && {
+    status=$(ubus call repeater status | jsonfilter -e @.state_s)
+
+    [ "$status" = "connected" ] && exit 0
+
+    count=1
+    while [ $count -le 5 ]
+    do
+        saved_list=$(ubus call gl-session call "{\"module\":\"repeater\",\"func\":\"get_saved_ap_list\",\"params\":{}}" | jsonfilter -e @.result | jsonfilter -e @.res)
+        config=$(echo "$saved_list" | jsonfilter -e '$[0]')
+
+        [ "$(echo $config | grep "ssid")" = "" ] && sleep 1 || break
+ 
+        count=$(($count+1))
+    done
+
+    [ "$(uci -q get repeater.@main[0].disabled)" = "1" ] && {
+        uci set repeater.@main[0].disabled="0"
+        uci commit repeater
+        ubus call repeater reload
+    }
+
+    [ "$(echo $config | grep "ssid")" ] && ubus call repeater connect "$config"
+}
+
+[ "$action" = "off" ] && {
+    count=1
+    while [ $count -le 5 ]
+    do
+        [ "$(pgrep -f "gl-repeater")" = "" ] && sleep 1 || break
+ 
+        count=$(($count+1))
+    done
+
+    [ "$(uci -q get repeater.@main[0].disabled)" = "0" ] && {
+        uci set repeater.@main[0].disabled="1"
+        uci commit repeater
+        ubus call repeater reload
+    }
+
+    ubus call repeater disconnect
+}
+
+sleep 5
+
+--- etc/gl-switch.d/tor.sh ---
+#!/bin/sh
+. /lib/functions/gl_util.sh
+
+action=$1
+
+PORT=$(cat /etc/nginx/conf.d/gl.conf |grep -E "    listen [0-9]+;" |grep -oE '[0-9]+'| head -1)
+
+if [ "$PORT" != "" -a "$PORT" != "80" ];then
+    URL="http://127.0.0.1:$PORT/rpc"
+else
+    URL="http://127.0.0.1/rpc"
+fi
+
+if [ "$action" = "on" ];then
+	result=`curl -H 'glinet: 1' -s -k $URL -d "{\"jsonrpc\":\"2.0\",\"method\":\"call\",\"params\":[\"\",\"tor\",\"get_config\",{}],\"id\":1}" | jsonfilter -e @.result`
+	countries=`echo $result | jsonfilter -e @.countries`
+	manual=`echo $result | jsonfilter -e @.manual`
+	mcu_send_message "Turning TOR ON"
+	if [ "$manual" = "true" ];then
+		curl -H 'glinet: 1' -s -k $URL -d "{\"jsonrpc\":\"2.0\",\"method\":\"call\",\"params\":[\"\",\"tor\",\"set_config\",{\"enable\":true,\"manual\":true,\"countries\":$countries}],\"id\":1}"
+	else
+		curl -H 'glinet: 1' -s -k $URL -d "{\"jsonrpc\":\"2.0\",\"method\":\"call\",\"params\":[\"\",\"tor\",\"set_config\",{\"enable\":true,\"manual\":false}],\"id\":1}"
+	fi
+fi
+
+if [ "$action" = "off" ];then
+	result=`curl -H 'glinet: 1' -s -k $URL -d "{\"jsonrpc\":\"2.0\",\"method\":\"call\",\"params\":[\"\",\"tor\",\"get_config\",{}],\"id\":1}" | jsonfilter -e @.result`
+	countries=`echo $result | jsonfilter -e @.countries`
+	manual=`echo $result | jsonfilter -e @.manual`
+	mcu_send_message "Turning TOR OFF"
+	if [ "$manual" = "true" ];then
+		curl -H 'glinet: 1' -s -k $URL -d "{\"jsonrpc\":\"2.0\",\"method\":\"call\",\"params\":[\"\",\"tor\",\"set_config\",{\"enable\":false,\"manual\":true,\"countries\":$countries}],\"id\":1}"
+	else
+		curl -H 'glinet: 1' -s -k $URL -d "{\"jsonrpc\":\"2.0\",\"method\":\"call\",\"params\":[\"\",\"tor\",\"set_config\",{\"enable\":false,\"manual\":false}],\"id\":1}"
+	fi
+fi
+
+sleep 5
+
+--- etc/gl-switch.d/vpn.sh ---
+#!/bin/sh
+. /lib/functions/gl_util.sh
+
+[ "$1" = "on" ] && enabled=1 || enabled=0
+
+tunnel=$(uci -q get switch-button.@main[0].sub_func)
+
+switch_rule() {
+    config_get tunnel_id $1 tunnel_id
+    if [ "$tunnel" != "$tunnel_id" ];then
+        return
+    fi
+
+    config_get via_type $1 via_type
+    config_get peer_id $1 peer_id
+    config_get group_id $1 group_id
+    config_get client_id $1 client_id
+
+    [ "$via_type" != "wireguard" ] && [ "$via_type" != "openvpn" ] && [ "$via_type" != "novpn" ] && return
+
+    [ "$via_type" = "wireguard" ] && [ "$(uci -q get wireguard.peer_$peer_id)" != "peers" ] && return
+    [ "$via_type" = "openvpn" ] && [ "$(uci -q get ovpnclient."$group_id"_"$client_id")" != "clients" ] && return
+
+    uci set route_policy.$1.enabled=$enabled
+    uci commit route_policy
+
+    /etc/init.d/vpn-client restart&
+    sleep 5
+}
+
+config_load route_policy
+
+config_foreach switch_rule rule
+
+--- etc/gl-switch.d/wifi.sh ---
+#!/bin/sh
+. /lib/functions/gl_util.sh
+
+[ "$1" = "on" ] && enabled=true || enabled=false
+
+network=$(uci -q get switch-button.@main[0].sub_func)
+model=$(cat /proc/gl-hw-info/model)
+iface=""
+device=""
+
+switch_wifi() {
+    config_get mode $1 mode
+    if [ "$mode" != "ap" ];then
+        return
+    fi
+
+    config_get mld $1 mld
+    config_get device $1 device
+    config_get iface_network $1 network
+    config_get init $1 init
+    config_get disable $1 disable
+
+    [ "$init" = "1" ] || [ "$disable" = "0" ] || return
+    [ "$iface_network" = "iot" ] && return
+
+    config_get device_type "$device" type
+    # HaLow(morse) 独立启停，不跟随主/访客 WiFi 拨码开关
+    [ "$device_type" = "morse" ] && return
+
+    [ "$iface_network" = "guest" ] && is_guest="1" || is_guest="0"
+
+    [ "$network" = "guest_wifi" ] && set_guest="1" || set_guest="0"
+
+    [  "$is_guest" = "$set_guest" -a -z "$mld" ] && {
+        iface=$1
+        ubus call gl-session call "{\"module\":\"wifi\",\"func\":\"set_config\",\"params\":{\"iface_name\":\"$iface\",\"enabled\":$enabled,\"init\":true}}" > /dev/null
+    }
+
+    [ "$is_guest" = "$set_guest" -a "$mld" ] && {
+        iface=$mld
+        ubus call gl-session call "{\"module\":\"wifi\",\"func\":\"set_mlo_config\",\"params\":{\"name\":\"$iface\",\"mlo_enable\":$enabled,\"init\":true}}" > /dev/null
+    }
+
+    sleep 5
+}
+
+uptime=$(cat /proc/uptime | awk -F. '{print $1}')
+
+if [ "$model" = "be10000" ]; then
+    [ $uptime -lt 60 ] && exit 0
+    [ "$1" = "on" ] && disable="0" || disable="1"
+    [ "$network" = "main_wifi" ] && {
+        uci set wireless.ra0.disabled="$disable"
+        uci set wireless.rai0.disabled="$disable"
+        uci set wireless.rax0.disabled="$disable"
+        uci set wireless.wlanmld2g.disabled="$disable"
+        uci set wireless.wlanmld5g.disabled="$disable"
+        uci set wireless.wlanmld6g.disabled="$disable"
+        uci set wireless.mld0.disabled="$disable"
+
+        uci set mlo.mld0.disabled="$disable"
+    }
+
+    [ "$network" = "guest_wifi" ] && {
+        uci set wireless.guest2g.disabled="$disable"
+        uci set wireless.guest5g.disabled="$disable"
+        uci set wireless.guest6g.disabled="$disable"
+        uci set wireless.wlanmldguest2g.disabled="$disable"
+        uci set wireless.wlanmldguest5g.disabled="$disable"
+        uci set wireless.wlanmldguest6g.disabled="$disable"
+        uci set wireless.mld1.disabled="$disable"
+
+        uci set network.guest.disabled="$disable"
+
+        uci set mlo.mld1.disabled="$disable"
+    }
+
+    uci commit
+
+--- etc/gl-switch.d/wireguard.sh ---
+#!/bin/sh
+. /lib/functions/gl_util.sh
+
+action=$1
+
+PORT=$(cat /etc/nginx/conf.d/gl.conf |grep -E "    listen [0-9]+;" |grep -oE '[0-9]+'| head -1)
+[ -z "$PORT" ] && PORT=80
+if [ "$action" = "on" ];then
+	result=`curl -H 'glinet: 1' -s -k http://127.0.0.1:$PORT/rpc -d "{\"jsonrpc\":\"2.0\",\"method\":\"call\",\"params\":[\"\",\"wg-client\",\"get_status\",{}],\"id\":1}" | jsonfilter -e @.result`
+	status=`echo $result | jsonfilter -e @.status`
+	group_id=`echo $result | jsonfilter -e @.group_id`
+	peer_id=`echo $result | jsonfilter -e @.peer_id`
+	if [ "$status" = "0" -a -n "$group_id" -a "$group_id" != "0" -a -n "$peer_id" -a "$peer_id" != "0" ];then
+		mcu_send_message "Turning WG ON"
+		curl -H 'glinet: 1' -s -k http://127.0.0.1:$PORT/rpc -d "{\"jsonrpc\":\"2.0\",\"method\":\"call\",\"params\":[\"\",\"wg-client\",\"start\",{\"group_id\":$group_id,\"peer_id\":$peer_id}],\"id\":1}"
+	fi
+fi
+
+if [ "$action" = "off" ];then
+	mcu_send_message "Turning WG OFF"
+	curl -H 'glinet: 1' -s -k http://127.0.0.1:$PORT/rpc -d "{\"jsonrpc\":\"2.0\",\"method\":\"call\",\"params\":[\"\",\"wg-client\",\"stop\",{}],\"id\":1}"
+fi
+
+sleep 5
+
+
+===== ALL /etc/config FILES (names) =====
+etc/config/DeviceInfo
+etc/config/adguardhome
+etc/config/board_special
+etc/config/cake-autorate
+etc/config/cellular
+etc/config/chrony
+etc/config/dhcp
+etc/config/dropbear
+etc/config/edgerouter
+etc/config/eth_ports_config_map
+etc/config/expressvpn
+etc/config/firewall
+etc/config/fstab
+etc/config/fullconenat
+etc/config/gl-black_white_list
+etc/config/gl-client
+etc/config/gl-cloud
+etc/config/gl-dns-v2
+etc/config/gl-mesh
+etc/config/gl-mesh.bak.1796369035
+etc/config/gl-mesh.bak.1796454932
+etc/config/gl-mesh.bak.adopt.1796455819
+etc/config/gl-mesh.bak.njc.1796389449
+etc/config/gl-mesh.bak.nodeadd
+etc/config/gl-mesh.bak.spoof
+etc/config/gl-tertf
+etc/config/gl_block
+etc/config/gl_category
+etc/config/gl_ddns
+etc/config/gl_dpi
+etc/config/gl_dpi_content_protection
+etc/config/gl_dpi_flow_statistics
+etc/config/gl_dpi_qos
+etc/config/gl_led
+etc/config/gl_logread
+etc/config/gl_nas
+etc/config/gl_s2s
+etc/config/gl_timer
+etc/config/glconfig
+etc/config/glfan
+etc/config/glipv6
+etc/config/glmodem
+etc/config/kmwan
+etc/config/luci
+etc/config/luci-opkg
+etc/config/minidlna
+etc/config/mptun
+etc/config/mtkhnat
+etc/config/nas
+etc/config/netify-proc-flow-actions
+etc/config/netifyd
+etc/config/netifyd-opkg
+etc/config/network
+etc/config/network-quality
+etc/config/openvpn
+etc/config/oui-httpd
+etc/config/ovpnclient
+etc/config/ovpnserver
+etc/config/parental_control_apps
+etc/config/parental_control_v2
+etc/config/plugins
+etc/config/port_forward
+etc/config/prplmesh
+etc/config/prplmesh.bak
+etc/config/qos
+etc/config/repeater
+etc/config/route_policy
+etc/config/rpcd
+etc/config/rtty
+etc/config/samba4
+etc/config/sip_alg
+etc/config/sqm
+etc/config/switch-button
+etc/config/system
+etc/config/tailscale
+etc/config/tor
+etc/config/ubootenv
+etc/config/ucitrack
+etc/config/uhttpd
+etc/config/umdns
+etc/config/upgrade
+etc/config/upnpd
+etc/config/wan-access
+etc/config/wireguard
+etc/config/wireguard_server
+etc/config/wireless
+etc/config/wireless.bak.bbss5g.20261205
+etc/config/zerotier
+
+===== FULL /etc/init.d LIST =====
+etc/init.d/adguardhome
+etc/init.d/amx-shutdown-wait
+etc/init.d/atp
+etc/init.d/avahi-daemon
+etc/init.d/boot
+etc/init.d/cake-autorate
+etc/init.d/carrier-monitor
+etc/init.d/chronyd
+etc/init.d/cron
+etc/init.d/dbus
+etc/init.d/detect_status
+etc/init.d/disk_manage
+etc/init.d/dnscrypt-proxy
+etc/init.d/dnsmasq
+etc/init.d/dnsproxy
+etc/init.d/done
+etc/init.d/dropbear
+etc/init.d/edgerouter
+etc/init.d/fcgiwrap
+etc/init.d/firewall
+etc/init.d/fix-hostapd
+etc/init.d/fix-mtk-eth
+etc/init.d/fix-qsdk-eth
+etc/init.d/fix-qsdk-phy
+etc/init.d/fix-qsdk-wifi
+etc/init.d/fstab
+etc/init.d/fullconenat
+etc/init.d/fwdd
+etc/init.d/gl-alarm
+etc/init.d/gl-black_white_list
+etc/init.d/gl-cloud
+etc/init.d/gl-mesh
+etc/init.d/gl-ngx-session
+etc/init.d/gl-portal
+etc/init.d/gl-tertf
+etc/init.d/gl-txpower-init
+etc/init.d/gl-vlan-port-map
+etc/init.d/gl_cellular_manager
+etc/init.d/gl_check_crash
+etc/init.d/gl_clients
+etc/init.d/gl_crash_log
+etc/init.d/gl_ddns
+etc/init.d/gl_dns
+etc/init.d/gl_dpi
+etc/init.d/gl_dpi_dnsmasq_prepare
+etc/init.d/gl_dpi_flow_statistics
+etc/init.d/gl_eqos
+etc/init.d/gl_fan
+etc/init.d/gl_init
+etc/init.d/gl_ipv6
+etc/init.d/gl_led
+etc/init.d/gl_logread
+etc/init.d/gl_nas_diskmanager
+etc/init.d/gl_nas_sys
+etc/init.d/gl_nas_sys_dl
+etc/init.d/gl_nas_sys_up
+etc/init.d/gl_s2s
+etc/init.d/gl_switch_button_check
+etc/init.d/gl_tethering
+etc/init.d/gl_timer
+etc/init.d/gpio_switch
+etc/init.d/init-dnsmasq-conf
+etc/init.d/init_new_provider.sh
+etc/init.d/irq-smp-affinity
+etc/init.d/kmwan
+etc/init.d/led
+etc/init.d/log
+etc/init.d/minidlna
+etc/init.d/miniupnpd
+etc/init.d/modem_signal
+etc/init.d/mpflow
+etc/init.d/mpifd
+etc/init.d/mptun
+etc/init.d/mtk-hwnat-post
+etc/init.d/mtk-wifi-configurator
+etc/init.d/mtkhnat
+etc/init.d/netifyd
+etc/init.d/network
+etc/init.d/network-quality
+etc/init.d/nginx
+etc/init.d/odhcpd
+etc/init.d/openvpn
+etc/init.d/openvpn_init_tap_s2s
+etc/init.d/parental_control
+etc/init.d/pcm-manager
+etc/init.d/plugins
+etc/init.d/port_forward
+etc/init.d/relayd
+etc/init.d/repeater
+etc/init.d/rpcd
+etc/init.d/rtty
+etc/init.d/samba4
+etc/init.d/shortcut-fe
+etc/init.d/sip_alg
+etc/init.d/sms_manager
+etc/init.d/smstools3
+etc/init.d/sqm
+etc/init.d/stubby-vpn
+etc/init.d/sudo
+etc/init.d/sysctl
+etc/init.d/sysfixtime
+etc/init.d/system
+etc/init.d/tailscale
+etc/init.d/tor
+etc/init.d/turn_on_usb_power
+etc/init.d/ucitrack
+etc/init.d/uhttpd
+etc/init.d/umdns
+etc/init.d/umount
+etc/init.d/urandom_seed
+etc/init.d/urngd
+etc/init.d/usb3_disable
+etc/init.d/usbmode
+etc/init.d/usbmuxd
+etc/init.d/vpn-client
+etc/init.d/vsftpd
+etc/init.d/webdav_ser
+etc/init.d/wpad
+etc/init.d/zerotier
+etc/init.d/zram
+
+
